@@ -121,5 +121,10 @@ func (l *SaveProductLogic) SaveProduct(req *product.SaveProductReq) (*product.Pr
 		l.Errorf("query saved product failed: %v", err)
 		return nil, err
 	}
+	action := "update_product"
+	if req.Id == 0 {
+		action = "create_product"
+	}
+	audit(l.ctx, l.svcCtx, action, "product", int64(id), "name="+name)
 	return &product.ProductResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success), Data: toProductInfo(row)}, nil
 }

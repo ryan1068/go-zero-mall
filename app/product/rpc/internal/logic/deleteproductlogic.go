@@ -32,5 +32,6 @@ func (l *DeleteProductLogic) DeleteProduct(in *product.ProductIdReq) (*product.B
 	if affected == 0 {
 		return &product.BaseResp{Code: errcode.NotFound, Msg: errcode.Msg(errcode.NotFound)}, nil
 	}
+	audit(l.ctx, l.svcCtx, "delete_product", "product", in.Id, "")
 	return &product.BaseResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success)}, nil
 }

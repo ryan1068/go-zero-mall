@@ -74,5 +74,10 @@ func (l *SaveCategoryLogic) SaveCategory(req *product.SaveCategoryReq) (*product
 		l.Errorf("query saved category failed: %v", err)
 		return nil, err
 	}
+	action := "update_category"
+	if req.Id == 0 {
+		action = "create_category"
+	}
+	audit(l.ctx, l.svcCtx, action, "category", int64(id), "name="+name)
 	return &product.CategoryResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success), Data: toCategoryInfo(stored)}, nil
 }
