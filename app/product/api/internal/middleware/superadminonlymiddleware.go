@@ -20,6 +20,9 @@ func (m *SuperAdminOnlyMiddleware) Handle(next http.HandlerFunc) http.HandlerFun
 			writeForbidden(w, "需要超级管理员权限")
 			return
 		}
+		if userID, ok := auth.UserID(r.Context()); ok {
+			r = r.WithContext(auth.InjectUserID(r.Context(), userID))
+		}
 		next(w, r)
 	}
 }
