@@ -160,6 +160,10 @@ k8s-deploy: k8s-secrets k8s-config
 ifneq ($(RESTORE),0)
 	FORCE=$(FORCE) ./scripts/k8s-restore-db.sh "$(DB_BACKUP)"
 endif
+	@for f in deploy/script/mysql/V*.sql; do \
+		echo ">>> applying $$f"; \
+		kubectl -n mall exec -i mysql-0 -- sh -c 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4' < "$$f"; \
+	done
 	kubectl apply -f deploy/k8s/base/apps.yaml
 	kubectl apply -f deploy/k8s/base/frontend.yaml
 	@for d in $$(kubectl -n mall get deployment -o name); do kubectl -n mall rollout restart $$d; done

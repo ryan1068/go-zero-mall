@@ -43,6 +43,8 @@ spec:
           image: user-rpc:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -127,6 +129,8 @@ spec:
           image: user-api:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -212,6 +216,8 @@ spec:
           image: order-rpc:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -296,6 +302,8 @@ spec:
           image: order-api:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -376,6 +384,8 @@ spec:
           image: product-rpc:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -455,6 +465,8 @@ spec:
           image: product-api:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -526,6 +538,8 @@ spec:
           image: media-api:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -610,6 +624,8 @@ spec:
           image: gateway:local
           imagePullPolicy: IfNotPresent
           env:
+            - name: JAEGER_ENDPOINT
+              value: http://jaeger:14268/api/traces
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:

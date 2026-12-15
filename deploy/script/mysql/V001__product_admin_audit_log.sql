@@ -1,4 +1,6 @@
--- 商品服务管理端操作审计（与用户服务 admin_audit_log 结构保持一致）
+-- 2026-12-15 商品服务管理端操作审计
+USE `looklook_product`;
+
 CREATE TABLE IF NOT EXISTS `admin_audit_log` (
   `id`          bigint UNSIGNED NOT NULL AUTO_INCREMENT,
   `admin_id`    bigint NOT NULL COMMENT '操作人 ID',
