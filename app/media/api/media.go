@@ -4,9 +4,11 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"os"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/trace"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/httpx"
 
@@ -23,6 +25,9 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c, conf.UseEnv())
+	if endpoint := os.Getenv("JAEGER_ENDPOINT"); endpoint != "" {
+		c.Telemetry = trace.Config{Endpoint: endpoint, Batcher: "jaeger", Sampler: 1.0}
+	}
 	if err := auth.ValidateSecret(c.Jwt.Secret); err != nil {
 		logx.Must(err)
 	}

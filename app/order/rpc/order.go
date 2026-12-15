@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
 
 	"go-zero-demo/order-rpc/internal/config"
 	"go-zero-demo/order-rpc/internal/logic"
@@ -12,6 +13,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/service"
+	"github.com/zeromicro/go-zero/core/trace"
 	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
@@ -24,6 +26,9 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c, conf.UseEnv())
+	if endpoint := os.Getenv("JAEGER_ENDPOINT"); endpoint != "" {
+		c.Telemetry = trace.Config{Endpoint: endpoint, Batcher: "jaeger", Sampler: 1.0}
+	}
 
 	ctx := svc.NewServiceContext(c)
 	logic.StartTimeoutJob(ctx)
