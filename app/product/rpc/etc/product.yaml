@@ -1,6 +1,6 @@
 Name: product.rpc
 ListenOn: 0.0.0.0:9002
-Mode: dev
+Mode: pro
 Etcd:
   Hosts:
     - etcd:2379

@@ -1,7 +1,7 @@
 Name: demo-gateway
 Host: 0.0.0.0
 Port: 8888
-Mode: dev
+Mode: pro
 Middlewares:
   Metrics: true
 Upstreams:
