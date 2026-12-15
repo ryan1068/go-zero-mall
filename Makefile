@@ -110,8 +110,10 @@ frontend-dev:
 frontend-build:
 	cd app/frontend && npm run build
 
+K3D_CONFIG ?= deploy/k8s/k3d-cluster.yaml
+
 k8s-up:
-	k3d cluster create --config deploy/k8s/k3d-cluster.yaml --registry-config deploy/k8s/registries.yaml
+	k3d cluster create --config $(K3D_CONFIG) --registry-config deploy/k8s/registries.yaml
 	kubectl create namespace mall --dry-run=client -o yaml | kubectl apply -f -
 
 k8s-down:
