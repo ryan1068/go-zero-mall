@@ -5,7 +5,7 @@ WORKDIR /app
 
 # 利用 Docker 缓存层：先装依赖
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm config set registry https://registry.npmmirror.com && npm ci
 
 # 再拷贝源码构建
 COPY . .
