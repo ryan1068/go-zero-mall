@@ -260,8 +260,8 @@ services:
       dockerfile: app/gateway/Dockerfile
     container_name: gateway
     restart: unless-stopped
-    ports:
-      - "8888:8888"
+    expose:
+      - "8888"
     environment:
       - JAEGER_ENDPOINT=${JAEGER_ENDPOINT:-}
     volumes:

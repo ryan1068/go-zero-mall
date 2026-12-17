@@ -21,7 +21,7 @@
    - gateway 透传 `Authorization` 等请求头，不重复解析 JWT；各 API 现有 JWT、管理员、登录限流中间件保持不变。
    - `/user/login`（旧 gateway 路径和 `/api/user/user/login`）现在都落到 user-api，受登录限流保护，ADR 0004 的该遗留风险随之消除。
 4. **部署同步**
-   - Compose 的 gateway 不再依赖 etcd，改为依赖四个 API；k8s 的 gateway 去掉无用的 `JWT_SECRET` 环境变量。gateway Service 仍保留 NodePort 以便兼容旧调用方。
+   - Compose 的 gateway 不再依赖 etcd，改为依赖四个 API；k8s 的 gateway 去掉无用的 `JWT_SECRET` 环境变量。gateway 最初保留 NodePort 兼容旧调用方，后由 ADR 0006 收紧为 ClusterIP。
 
 ## 后果
 

@@ -26,7 +26,7 @@ check_app() {
       ;;
     app/product/api)
       # goctl cannot generate multipart upload or static file responses.
-      excludes=(-x serveuploadhandler.go)
+      excludes=(-x serveuploadhandler.go -x serveuploadlogic.go)
       ;;
     app/media/api)
       # Multipart upload, file streaming and file-system storage are hand-written.

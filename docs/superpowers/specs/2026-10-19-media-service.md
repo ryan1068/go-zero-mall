@@ -27,7 +27,7 @@
 | 删除权限 | 仅管理员 | 不记录上传者，无法做归属校验 |
 | 新 URL | `/api/media/files/<name>` | 前端 nginx 代理 |
 | 旧 URL | `/api/product/uploads/<name>` 由 product-api 反向代理到 media | 历史数据不失效 |
-| 入口 | 前端 nginx 增加 `/api/media/` 路由 | 不经过 gateway |
+| 入口 | 前端 nginx 将 `/api/*` 转发到 gateway，由 gateway 转发到 media-api（ADR 0005） | 统一入口 |
 | k8s | media 1 副本 + `media-files` PVC；product-api 移除上传卷 | 本机磁盘限制多副本 |
 
 ## 接口与数据变化

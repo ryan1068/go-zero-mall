@@ -46,7 +46,7 @@
 
 | 服务 | 端口 | 说明 |
 |---|---|---|
-| gateway | 8888 | 统一入口网关（`/api/*` 路由、日志） |
+| gateway | 8888 | 统一入口网关（仅集群内，`/api/*` 路由、日志） |
 | user-api / user-rpc | 8000 / 9000 | 注册登录、地址 |
 | order-api / order-rpc | 8001 / 9001 | 购物车、订单、售后 |
 | product-api / product-rpc | 8002 / 9002 | 分类、商品、SKU |
@@ -70,9 +70,9 @@ make k8s-stop     # 停止 k8s，保留数据
 make compose-on   # 切回 Compose
 ```
 
-- 本地集群配置 `deploy/k8s/k3d-cluster.yaml`（8080/8081/8888）；服务器版用 `K3D_CONFIG=deploy/k8s/k3d-cluster.server.yaml`（28080/28081/28888），前端端口通过 `.env` 的 `VITE_ADMIN_PORT` / `VITE_MALL_PORT` 注入构建。
+- 本地集群配置 `deploy/k8s/k3d-cluster.yaml`（8080/8081）；服务器版用 `K3D_CONFIG=deploy/k8s/k3d-cluster.server.yaml`（28080/28081），前端端口通过 `.env` 的 `VITE_ADMIN_PORT` / `VITE_MALL_PORT` 注入构建。
 - 无状态服务 3 副本 + PDB；media-api 单副本（本机磁盘 RWO 卷）；MySQL/Redis/etcd 单副本。
-- 对外只暴露前端与网关，API 为 ClusterIP；需要直连时用 `kubectl -n mall port-forward`。
+- 对外只暴露前端，gateway 与各 API 均为 ClusterIP；需要直连时用 `kubectl -n mall port-forward`。
 - 决策记录见 `docs/adr/`。
 
 ## 开发

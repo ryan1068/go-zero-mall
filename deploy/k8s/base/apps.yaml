@@ -661,11 +661,9 @@ metadata:
   name: gateway
   namespace: mall
 spec:
-  type: NodePort
   selector:
     app: gateway
   ports:
     - name: http
       port: 8888
       targetPort: 8888
-      nodePort: 30088

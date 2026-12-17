@@ -30,7 +30,7 @@ Compose 和 k8s 原本都把 user/order/product API 发布到宿主机，k8s 还
 
 - 正常前端流量全部经过 nginx，限流按真实客户端 IP 生效
 - k8s 下不能再从宿主机直接 curl API，需要用 port-forward
-- gateway 的 `/user/login` 仍然直接映射到 user-rpc，不经过 user-api 的限流；这是已知遗留风险，后续在 user-rpc 或 gateway 补限流
+- gateway 的 `/user/login` 仍然直接映射到 user-rpc，不经过 user-api 的限流；这是已知遗留风险，后续在 user-rpc 或 gateway 补限流（已由 ADR 0005 消除，gateway 也已在 ADR 0006 中收紧为 ClusterIP）
 
 ## 备选
 

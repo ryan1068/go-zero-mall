@@ -7,7 +7,7 @@ metadata:
 servers: 1
 agents: 2
 ports:
-  # 服务器版：8080/8081/8888/8443 在服务器被占用或保留给其他服务，统一挪到 28xxx
+  # 服务器版：8080/8081 在服务器被占用或保留给其他服务，统一挪到 28xxx
   # 前端：管理后台(28080) / 商城(28081)
   - port: 28080:30080
     nodeFilters:
@@ -15,10 +15,7 @@ ports:
   - port: 28081:30081
     nodeFilters:
       - loadbalancer
-  # 网关；API 保持 ClusterIP，仅经前端 nginx 访问，避免绕过限流
-  - port: 28888:30088
-    nodeFilters:
-      - loadbalancer
+  # gateway 与 API 保持 ClusterIP，仅经前端 nginx 访问
   # 预留给后续 Ingress
   - port: 28090:80
     nodeFilters:

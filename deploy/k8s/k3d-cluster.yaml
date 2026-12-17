@@ -14,10 +14,7 @@ ports:
   - port: 8081:30081
     nodeFilters:
       - loadbalancer
-  # 网关；API 保持 ClusterIP，仅经前端 nginx 访问，避免绕过限流
-  - port: 8888:30088
-    nodeFilters:
-      - loadbalancer
+  # gateway 与 API 保持 ClusterIP，仅经前端 nginx 访问
   # 预留给后续 Ingress
   - port: 8090:80
     nodeFilters:
