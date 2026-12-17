@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from '@/components/BrandLogo.vue'
 import { useUserStore } from '@/stores/user'
-import { isAdminMode, isMallMode, mallUrl, openInNewTab } from '@/utils/portal'
+import { ADMIN_PORT, MALL_PORT, isAdminMode, isMallMode, mallUrl, openInNewTab } from '@/utils/portal'
 import { User, Lock } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -117,8 +117,8 @@ function goMall() {
         </div>
 
         <div class="form-hint">
-          <template v-if="adminMode">管理员测试账号：admin / 123456 · 商城端：:8081</template>
-          <template v-else>管理后台请访问 :8080</template>
+          <template v-if="adminMode">管理员测试账号：admin / 123456 · 商城端 :{{ MALL_PORT }}</template>
+          <template v-else>管理后台请访问 :{{ ADMIN_PORT }}</template>
         </div>
       </div>
     </section>

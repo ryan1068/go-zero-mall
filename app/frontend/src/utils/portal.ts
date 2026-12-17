@@ -1,6 +1,6 @@
-/** 商城与后台使用不同端口，浏览器地址栏的 port 决定当前模式。 */
-export const ADMIN_PORT = '8080'
-export const MALL_PORT = '8081'
+/** 商城与后台使用不同端口，浏览器地址栏的 port 决定当前模式；端口在构建时由 VITE_*_PORT 注入。 */
+export const ADMIN_PORT = import.meta.env.VITE_ADMIN_PORT || '8080'
+export const MALL_PORT = import.meta.env.VITE_MALL_PORT || '8081'
 
 export const isDev = import.meta.env.DEV
 export const isMallPort = window.location.port === MALL_PORT

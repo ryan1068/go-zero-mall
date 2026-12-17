@@ -418,7 +418,11 @@ services:
   # 前端 — Vue 3 + Element Plus 后台管理
   frontend:
     image: frontend:local
-    build: ./app/frontend
+    build:
+      context: ./app/frontend
+      args:
+        VITE_ADMIN_PORT: ${VITE_ADMIN_PORT:-8080}
+        VITE_MALL_PORT: ${VITE_MALL_PORT:-8081}
     container_name: frontend
     restart: unless-stopped
     ports:
