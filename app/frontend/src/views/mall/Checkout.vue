@@ -190,30 +190,32 @@ onMounted(load)
 .checkout-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .page-head h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 30px;
-  letter-spacing: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 
 .page-head p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
 }
 
 .address-alert {
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .checkout-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 20px;
   align-items: start;
 }
@@ -225,7 +227,7 @@ onMounted(load)
 }
 
 .section-card {
-  padding: 20px 22px;
+  padding: 22px 24px;
 }
 
 .card-title {
@@ -234,44 +236,42 @@ onMounted(load)
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
-  font-family: var(--font-serif);
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 2px;
+  color: var(--ink);
 }
 
 .card-title .muted {
   color: var(--muted);
   font-size: 12px;
-  font-family: var(--font-sans);
   font-weight: 400;
 }
 
 .address-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 12px;
 }
 
 .address-card {
   text-align: left;
-  padding: 14px 16px;
+  padding: 15px 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fbf6ee;
+  border-radius: 14px;
+  background: var(--paper);
   cursor: pointer;
-  font-family: var(--font-sans);
   transition: all 0.18s ease;
 }
 
 .address-card:hover {
-  border-color: var(--brand);
+  border-color: var(--brand-light);
 }
 
 .address-card.active {
   border-color: var(--brand);
-  background: rgba(163, 59, 74, 0.06);
-  box-shadow: 0 0 0 2px rgba(163, 59, 74, 0.1);
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 3px var(--brand-wash);
 }
 
 .addr-line {
@@ -283,8 +283,8 @@ onMounted(load)
 }
 
 .addr-line b {
-  font-family: var(--font-serif);
-  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .addr-detail {
@@ -304,8 +304,8 @@ onMounted(load)
   grid-template-columns: 64px minmax(0, 1fr) 110px 70px 110px;
   align-items: center;
   gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.26);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .item-row:last-child {
@@ -319,21 +319,22 @@ onMounted(load)
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fbf6ee;
+  border-radius: 12px;
+  background: var(--paper-deep);
 }
 
 .cover-wrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 5px;
+  padding: 6px;
 }
 
 .item-copy h3 {
   margin: 0 0 5px;
-  font-family: var(--font-serif);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -345,7 +346,7 @@ onMounted(load)
 
 .item-price,
 .item-total {
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .item-qty {
@@ -355,7 +356,7 @@ onMounted(load)
 
 .summary-card {
   position: sticky;
-  top: 160px;
+  top: 150px;
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -363,11 +364,11 @@ onMounted(load)
 }
 
 .summary-title {
-  font-family: var(--font-serif);
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 3px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 2px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -380,7 +381,7 @@ onMounted(load)
 
 .summary-line b {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 550;
 }
 
 .summary-total {
@@ -392,12 +393,14 @@ onMounted(load)
 }
 
 .summary-total .price-text {
-  font-size: 28px;
+  font-size: 27px;
 }
 
 .submit-btn {
   width: 100%;
-  letter-spacing: 4px;
+  height: 46px;
+  border-radius: 12px;
+  letter-spacing: 0.08em;
   margin-top: 4px;
 }
 
@@ -415,6 +418,10 @@ onMounted(load)
 
   .summary-card {
     position: static;
+  }
+
+  .section-card {
+    padding: 18px 16px;
   }
 
   .item-row {

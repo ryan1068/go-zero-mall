@@ -171,10 +171,71 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.page-header h3 { margin: 0; }
-.filter-card { margin-bottom: 16px; }
-.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.cover { width: 46px; height: 46px; object-fit: contain; background: #fafafa; border-radius: 6px; }
-.pagination { display: flex; justify-content: flex-end; margin-top: 16px; }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.page-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.page-header .el-button {
+  height: 42px;
+  border-radius: 14px;
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cover {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  background: var(--paper-deep);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .page-header h3 {
+    font-size: 21px;
+  }
+
+  .filters {
+    gap: 10px;
+  }
+
+  .filters > :deep(.el-input),
+  .filters > :deep(.el-select),
+  .filters > :deep(.el-cascader) {
+    width: 100% !important;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+}
 </style>

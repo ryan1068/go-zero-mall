@@ -405,22 +405,30 @@ onMounted(loadUsers)
 
 .page-header {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .page-title {
   margin: 0;
-  font-size: 18px;
-  color: #303133;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
 }
 
 .page-desc {
   margin: 6px 0 0;
-  color: #909399;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.page-header .el-button {
+  height: 42px;
+  border-radius: 14px;
 }
 
 .filter-card {
@@ -431,6 +439,11 @@ onMounted(loadUsers)
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
+}
+
+.filter-form :deep(.el-form-item) {
+  margin-right: 12px;
+  margin-bottom: 10px;
 }
 
 .filter-input {
@@ -454,16 +467,50 @@ onMounted(loadUsers)
 .card-title {
   font-weight: 600;
   font-size: 15px;
+  color: var(--ink);
 }
 
 .total-text {
-  color: #909399;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .pagination {
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-title {
+    font-size: 21px;
+  }
+
+  .filter-form {
+    display: block;
+  }
+
+  .filter-form :deep(.el-form-item) {
+    display: flex;
+    margin-right: 0;
+  }
+
+  .filter-form :deep(.el-form-item__content) {
+    flex: 1;
+  }
+
+  .filter-input,
+  .status-select {
+    width: 100%;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
 }
 </style>

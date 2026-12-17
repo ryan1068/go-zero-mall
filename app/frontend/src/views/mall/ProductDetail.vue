@@ -166,6 +166,7 @@ onMounted(load)
 .breadcrumb a {
   color: var(--muted);
   cursor: pointer;
+  transition: color 0.16s ease;
 }
 
 .breadcrumb a:hover {
@@ -174,9 +175,9 @@ onMounted(load)
 
 .detail-card {
   display: grid;
-  grid-template-columns: 460px minmax(0, 1fr);
-  gap: 40px;
-  padding: 30px;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: 42px;
+  padding: 32px;
 }
 
 .gallery {
@@ -185,49 +186,53 @@ onMounted(load)
 
 .main-image {
   position: relative;
-  height: 420px;
+  height: 430px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 50% 42%, rgba(201, 168, 106, 0.15), transparent 62%),
-    #fbf6ee;
+    radial-gradient(circle at 50% 44%, rgba(228, 87, 46, 0.08), transparent 62%),
+    var(--paper-deep);
+  overflow: hidden;
 }
 
 .main-image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 26px;
+  padding: 30px;
 }
 
 .main-tag {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
 }
 
 .thumbs {
   display: flex;
   gap: 10px;
   margin-top: 12px;
+  overflow-x: auto;
 }
 
 .thumb {
-  width: 64px;
-  height: 64px;
-  padding: 4px;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  padding: 5px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fbf6ee;
+  border-radius: 12px;
+  background: var(--paper-deep);
   cursor: pointer;
+  transition: all 0.16s ease;
 }
 
 .thumb.active {
   border-color: var(--brand);
-  box-shadow: 0 0 0 2px rgba(163, 59, 74, 0.12);
+  box-shadow: 0 0 0 3px var(--brand-wash);
 }
 
 .thumb img {
@@ -238,26 +243,30 @@ onMounted(load)
 
 .info {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .eyebrow {
-  margin: 0 0 10px;
-  color: var(--gold);
+  margin: 0 0 12px;
+  color: var(--accent);
   font-size: 11px;
-  letter-spacing: 3px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 .info h1 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 32px;
-  line-height: 1.35;
-  letter-spacing: 2px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .subtitle {
-  margin: 10px 0 20px;
+  margin: 10px 0 22px;
   color: var(--muted);
   font-size: 14px;
 }
@@ -267,63 +276,65 @@ onMounted(load)
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 22px;
-  border-radius: 8px;
-  color: #f7eff0;
-  background:
-    radial-gradient(circle at 88% 20%, rgba(201, 168, 106, 0.32), transparent 34%),
-    linear-gradient(135deg, #7a2733, #a33b4a 55%, #5c1c26);
+  padding: 20px 22px;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--line);
 }
 
 .price-main {
   display: flex;
   align-items: baseline;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .label {
   font-size: 12px;
-  opacity: 0.78;
-  letter-spacing: 2px;
+  color: var(--ink2);
+  letter-spacing: 0.06em;
 }
 
 .price-main .price-text {
-  color: #fffefa;
+  color: var(--ink);
   font-size: 38px;
 }
 
 .price-main .price-original {
-  color: rgba(247, 239, 240, 0.55);
+  color: var(--muted);
 }
 
 .price-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   text-align: right;
   font-size: 12px;
-  opacity: 0.82;
+  color: var(--ink2);
+  white-space: nowrap;
 }
 
 .tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .quantity-row {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 0;
-  border-top: 1px dashed rgba(201, 168, 106, 0.3);
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.3);
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .field-label {
   color: var(--muted);
   font-size: 13px;
+  font-weight: 500;
 }
 
 .stock-hint {
@@ -334,42 +345,47 @@ onMounted(load)
 .actions {
   display: flex;
   gap: 12px;
-  margin: 22px 0;
+  margin: 24px 0;
 }
 
 .actions .el-button {
-  min-width: 160px;
-  letter-spacing: 2px;
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border-radius: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-left: 0;
 }
 
 .cart-btn {
   border-color: var(--brand);
-  color: var(--brand);
-  background: rgba(163, 59, 74, 0.06);
+  color: var(--brand-deep);
+  background: var(--brand-soft);
 }
 
 .cart-btn:hover {
-  background: rgba(163, 59, 74, 0.12);
+  background: #f7eedf;
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--brand-deep);
 }
 
 .service-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .service-list div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .detail-body {
-  padding: 24px 30px 34px;
+  padding: 26px 32px 36px;
 }
 
 .detail-text {
@@ -380,28 +396,53 @@ onMounted(load)
   white-space: pre-wrap;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .detail-card {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 20px;
+    padding: 18px;
   }
 
   .main-image {
-    height: 300px;
+    height: 320px;
   }
 
   .info h1 {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .price-panel {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
 
   .price-meta {
+    flex-direction: row;
+    gap: 16px;
     text-align: left;
+  }
+
+  .price-main .price-text {
+    font-size: 32px;
+  }
+
+  .detail-body {
+    padding: 20px 18px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-image {
+    height: 260px;
+  }
+
+  .main-image img {
+    padding: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
   }
 }
 </style>

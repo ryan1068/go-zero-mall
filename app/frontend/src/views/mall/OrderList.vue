@@ -165,35 +165,38 @@ onMounted(load)
 
 .page-head h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 30px;
-  letter-spacing: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 
 .page-head p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
 }
 
 .status-tabs {
   display: flex;
   gap: 4px;
-  padding: 8px;
+  padding: 6px;
   flex-wrap: wrap;
+  border-radius: 16px;
 }
 
 .status-tab {
   border: none;
   background: transparent;
-  padding: 9px 22px;
-  border-radius: 5px;
+  padding: 8px 18px;
+  border-radius: 999px;
   color: var(--ink-soft);
   cursor: pointer;
   font-size: 13px;
-  letter-spacing: 1px;
-  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: all 0.16s ease;
 }
 
 .status-tab:hover {
@@ -201,8 +204,9 @@ onMounted(load)
 }
 
 .status-tab.active {
-  background: var(--brand);
-  color: #fffefa;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
 }
 
 .order-card {
@@ -227,6 +231,7 @@ onMounted(load)
 
 .order-no {
   font-size: 13px;
+  font-weight: 550;
   color: var(--ink);
 }
 
@@ -236,7 +241,7 @@ onMounted(load)
 }
 
 .order-items {
-  padding: 6px 0;
+  padding: 4px 0;
 }
 
 .order-item {
@@ -244,8 +249,8 @@ onMounted(load)
   grid-template-columns: 64px minmax(0, 1fr) 110px;
   align-items: center;
   gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.24);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
 
@@ -260,21 +265,22 @@ onMounted(load)
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fbf6ee;
+  border-radius: 12px;
+  background: var(--paper-deep);
 }
 
 .cover-wrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 5px;
+  padding: 6px;
 }
 
 .item-copy h3 {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -286,7 +292,7 @@ onMounted(load)
 
 .item-total {
   text-align: right;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .order-foot {
@@ -294,7 +300,7 @@ onMounted(load)
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
@@ -307,7 +313,7 @@ onMounted(load)
 }
 
 .amount b {
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .order-actions {
@@ -316,17 +322,49 @@ onMounted(load)
   flex-wrap: wrap;
 }
 
+.order-actions .el-button {
+  margin-left: 0;
+}
+
 .pagination {
   display: flex;
   justify-content: flex-end;
 }
 
 @media (max-width: 720px) {
+  .page-head h1 {
+    font-size: 26px;
+  }
+
+  .order-card {
+    padding: 0 14px 16px;
+  }
+
   .order-head {
     height: auto;
     padding: 12px 0;
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .order-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .order-item {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .cover-wrap {
+    width: 56px;
+    height: 56px;
+  }
+
+  .item-total {
+    grid-column: 2;
+    text-align: left;
   }
 
   .order-foot {

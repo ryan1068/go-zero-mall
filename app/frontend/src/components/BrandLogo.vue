@@ -13,7 +13,7 @@ withDefaults(
   <div class="brand-logo" :class="[size, { light }]">
     <div class="seal" aria-hidden="true">
       <span>拾</span>
-      <span>光</span>
+      <i />
     </div>
     <div class="brand-copy">
       <strong>拾光严选</strong>
@@ -26,70 +26,102 @@ withDefaults(
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   line-height: 1;
 }
 
 .seal {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  border: 1px solid rgba(247, 239, 240, 0.65);
-  border-radius: 7px;
-  background: var(--brand);
-  color: #f7eff0;
-  font-family: var(--font-serif);
-  font-size: 15px;
-  letter-spacing: 1px;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0 6px 14px rgba(27, 26, 23, 0.22);
+  flex-shrink: 0;
+}
+
+.seal i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  right: -3px;
+  top: -3px;
+  border: 2px solid var(--bg);
+  box-sizing: content-box;
 }
 
 .brand-copy {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .brand-copy strong {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  letter-spacing: 3px;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
   font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  color: var(--ink);
 }
 
 .brand-copy small {
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .brand-logo.lg .seal {
-  width: 58px;
-  height: 58px;
-  font-size: 20px;
-  border-radius: 9px;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  font-size: 24px;
+}
+
+.brand-logo.lg .seal i {
+  width: 9px;
+  height: 9px;
+  right: -4px;
+  top: -4px;
 }
 
 .brand-logo.lg .brand-copy strong {
-  font-size: 30px;
-  letter-spacing: 5px;
+  font-size: 27px;
+  letter-spacing: 0.8px;
 }
 
 .brand-logo.lg .brand-copy small {
-  font-size: 13px;
+  font-size: 11px;
+  letter-spacing: 2.6px;
 }
 
-.brand-logo.light .brand-copy strong,
-.brand-logo.light .brand-copy small {
-  color: #f7eff0;
+.brand-logo.light .seal {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.brand-logo.light .seal i {
+  border-color: var(--ink);
+}
+
+.brand-logo.light .brand-copy strong {
+  color: var(--cream);
 }
 
 .brand-logo.light .brand-copy small {
-  color: rgba(247, 239, 240, 0.72);
+  color: rgba(255, 246, 233, 0.62);
 }
 </style>

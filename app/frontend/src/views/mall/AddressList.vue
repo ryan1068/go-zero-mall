@@ -170,27 +170,27 @@ onMounted(load)
     <el-dialog v-model="dialogVisible" :title="form.id ? '编辑地址' : '新增地址'" width="560px" destroy-on-close>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
         <el-row :gutter="16">
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="收货人" prop="receiver_name">
               <el-input v-model="form.receiver_name" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="手机号" prop="receiver_phone">
               <el-input v-model="form.receiver_phone" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="省">
               <el-input v-model="form.province" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="市">
               <el-input v-model="form.city" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="区/县">
               <el-input v-model="form.district" />
             </el-form-item>
@@ -200,12 +200,12 @@ onMounted(load)
               <el-input v-model="form.detail_address" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="邮编">
               <el-input v-model="form.postal_code" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="标签">
               <el-input v-model="form.tag" placeholder="家/公司/学校" />
             </el-form-item>
@@ -229,7 +229,7 @@ onMounted(load)
 .address-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .page-head {
@@ -241,26 +241,33 @@ onMounted(load)
 
 .page-head h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 30px;
-  letter-spacing: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 
 .page-head p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.page-head .el-button {
+  height: 42px;
+  border-radius: 14px;
 }
 
 .address-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 16px;
 }
 
 .address-card {
-  padding: 18px 20px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -281,9 +288,9 @@ onMounted(load)
 }
 
 .receiver b {
-  font-family: var(--font-serif);
-  font-size: 18px;
-  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .receiver span {
@@ -303,6 +310,7 @@ onMounted(load)
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 24px;
 }
 
 .postal {
@@ -314,14 +322,26 @@ onMounted(load)
   display: flex;
   justify-content: flex-end;
   gap: 2px;
-  border-top: 1px dashed rgba(201, 168, 106, 0.28);
-  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.card-actions .el-button {
+  margin-left: 0;
 }
 
 @media (max-width: 720px) {
   .page-head {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .page-head h1 {
+    font-size: 26px;
+  }
+
+  .address-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

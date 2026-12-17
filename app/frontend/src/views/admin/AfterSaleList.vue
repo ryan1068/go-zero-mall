@@ -201,11 +201,61 @@ onMounted(load)
 </template>
 
 <style scoped>
-.page-header { margin-bottom: 16px; }
-.page-header h3 { margin: 0; }
-.filter-card { margin-bottom: 16px; }
-.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.pagination { display: flex; justify-content: flex-end; margin-top: 16px; }
-.image-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-.evidence { width: 88px; height: 88px; border-radius: 6px; border: 1px solid #eee; }
+.page-header {
+  margin-bottom: 18px;
+}
+
+.page-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.image-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.evidence {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .page-header h3 {
+    font-size: 21px;
+  }
+
+  .filters > :deep(.el-select) {
+    width: 100% !important;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+}
 </style>

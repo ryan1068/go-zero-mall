@@ -177,6 +177,7 @@ onMounted(load)
 .breadcrumb a {
   color: var(--muted);
   cursor: pointer;
+  transition: color 0.16s ease;
 }
 
 .breadcrumb a:hover {
@@ -188,29 +189,31 @@ onMounted(load)
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 28px 32px;
+  padding: 26px 30px;
   background:
-    radial-gradient(circle at 90% 20%, rgba(201, 168, 106, 0.2), transparent 35%),
+    radial-gradient(circle at 92% 12%, rgba(228, 87, 46, 0.14), transparent 38%),
     var(--card);
 }
 
 .eyebrow {
   margin: 0 0 8px;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 11px;
-  letter-spacing: 3px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 .status-hero h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 34px;
-  letter-spacing: 5px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   color: var(--ink);
 }
 
 .order-no {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 12px;
 }
@@ -223,9 +226,13 @@ onMounted(load)
   justify-content: flex-end;
 }
 
+.hero-actions .el-button {
+  margin-left: 0;
+}
+
 .detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 310px;
   gap: 20px;
   align-items: start;
 }
@@ -237,7 +244,7 @@ onMounted(load)
 }
 
 .section-card {
-  padding: 20px 22px;
+  padding: 22px 24px;
 }
 
 .card-title {
@@ -245,16 +252,15 @@ onMounted(load)
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
-  font-family: var(--font-serif);
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 2px;
+  color: var(--ink);
 }
 
 .card-title .muted {
   color: var(--muted);
   font-size: 12px;
-  font-family: var(--font-sans);
   font-weight: 400;
 }
 
@@ -266,9 +272,9 @@ onMounted(load)
 }
 
 .receiver-line b {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 16px;
-  letter-spacing: 1px;
+  font-weight: 600;
 }
 
 .receiver p {
@@ -292,8 +298,8 @@ onMounted(load)
   grid-template-columns: 64px minmax(0, 1fr) 110px;
   align-items: center;
   gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.24);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .item-row:last-child {
@@ -307,21 +313,22 @@ onMounted(load)
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fbf6ee;
+  border-radius: 12px;
+  background: var(--paper-deep);
 }
 
 .cover-wrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 5px;
+  padding: 6px;
 }
 
 .item-copy h3 {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
 }
 
 .item-copy p {
@@ -332,13 +339,13 @@ onMounted(load)
 
 .item-total {
   text-align: right;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .logistics {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .logistics div {
@@ -354,13 +361,13 @@ onMounted(load)
 
 .logistics b {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 550;
   font-size: 13px;
 }
 
 .summary-card {
   position: sticky;
-  top: 160px;
+  top: 150px;
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -368,11 +375,11 @@ onMounted(load)
 }
 
 .summary-title {
-  font-family: var(--font-serif);
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 3px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 2px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -385,7 +392,7 @@ onMounted(load)
 
 .summary-line b {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 550;
 }
 
 .summary-total {
@@ -397,7 +404,7 @@ onMounted(load)
 }
 
 .summary-total .price-text {
-  font-size: 28px;
+  font-size: 27px;
 }
 
 .timeline {
@@ -405,8 +412,8 @@ onMounted(load)
   flex-direction: column;
   gap: 9px;
   margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(201, 168, 106, 0.28);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .timeline div {
@@ -422,13 +429,18 @@ onMounted(load)
 
 .timeline b {
   color: var(--ink-soft);
-  font-weight: 400;
+  font-weight: 450;
 }
 
 @media (max-width: 900px) {
   .status-hero {
     align-items: flex-start;
     flex-direction: column;
+    padding: 22px 18px;
+  }
+
+  .status-hero h1 {
+    font-size: 25px;
   }
 
   .hero-actions {
@@ -445,6 +457,10 @@ onMounted(load)
 
   .logistics {
     grid-template-columns: 1fr;
+  }
+
+  .section-card {
+    padding: 18px 16px;
   }
 }
 </style>

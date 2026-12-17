@@ -187,6 +187,35 @@ onMounted(load)
 </template>
 
 <style scoped>
-.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.page-header h3 { margin: 0; }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.page-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.page-header .el-button {
+  height: 42px;
+  border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+  .page-header h3 {
+    font-size: 21px;
+  }
+
+  .page-header .el-button {
+    height: 38px;
+  }
+}
 </style>

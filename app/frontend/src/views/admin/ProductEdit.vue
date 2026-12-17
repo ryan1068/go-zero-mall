@@ -284,12 +284,12 @@ onMounted(load)
     <el-card shadow="never">
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
         <el-row :gutter="20">
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="商品名称" prop="name">
               <el-input v-model="form.name" maxlength="128" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="分类" prop="category_id">
               <el-select v-model="form.category_id" placeholder="请选择分类" style="width: 100%">
                 <el-option-group v-for="parent in topCategories" :key="parent.id" :label="parent.name">
@@ -304,42 +304,42 @@ onMounted(load)
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="副标题">
               <el-input v-model="form.subtitle" maxlength="255" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="单位">
               <el-input v-model="form.unit" maxlength="16" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="售价（元）" prop="priceYuan">
               <el-input-number v-model="form.priceYuan" :min="0.01" :precision="2" :step="1" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="原价（元）">
               <el-input-number v-model="form.originalPriceYuan" :min="0" :precision="2" :step="1" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="库存">
               <el-input-number v-model="form.stock" :min="0" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="排序">
               <el-input-number v-model="form.sort" :min="0" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="状态">
               <el-switch v-model="form.status" :active-value="1" :inactive-value="0" active-text="上架" inactive-text="下架" />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <el-form-item label="首页推荐">
               <el-switch v-model="form.is_recommend" :active-value="1" :inactive-value="0" />
             </el-form-item>
@@ -369,7 +369,7 @@ onMounted(load)
                   </div>
                   <span v-if="!form.images.length" class="empty-hint">还没有图片，支持一次上传多张</span>
                 </div>
-                <el-input v-model="form.cover_image" placeholder="封面图 URL" style="width: 520px; margin-top: 10px" />
+                <el-input v-model="form.cover_image" placeholder="封面图 URL" style="width: 100%; max-width: 520px; margin-top: 10px" />
               </div>
             </el-form-item>
           </el-col>
@@ -433,22 +433,22 @@ onMounted(load)
           <el-input v-model="skuForm.specs" placeholder='例如 {"颜色":"胭脂红","尺寸":"M"}' />
         </el-form-item>
         <el-row :gutter="16">
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="售价（元）" prop="priceYuan">
               <el-input-number v-model="skuForm.priceYuan" :min="0.01" :precision="2" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="原价（元）">
               <el-input-number v-model="skuForm.originalPriceYuan" :min="0" :precision="2" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="库存">
               <el-input-number v-model="skuForm.stock" :min="0" style="width: 100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :xs="24" :sm="12">
             <el-form-item label="状态">
               <el-switch v-model="skuForm.status" :active-value="1" :inactive-value="0" active-text="启用" inactive-text="停用" />
             </el-form-item>
@@ -464,20 +464,130 @@ onMounted(load)
 </template>
 
 <style scoped>
-.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.page-header h3 { margin: 0; }
-.image-editor { width: 100%; }
-.upload-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.batch-label { display: inline-flex; }
-.image-list { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-.image-item { position: relative; width: 96px; padding: 4px; border: 1px solid #eee; border-radius: 8px; background: #fafafa; }
-.image-item.cover { border-color: #a33b4a; box-shadow: 0 0 0 1px #a33b4a inset; }
-.thumb { width: 86px; height: 86px; border-radius: 5px; }
-.image-actions { display: flex; justify-content: center; }
-.image-actions :deep(.el-button) { padding: 2px 4px; font-size: 11px; }
-.cover-badge { position: absolute; top: -1px; left: -1px; padding: 1px 5px; border-radius: 6px 0 6px 0; background: #a33b4a; color: #fff; font-size: 10px; }
-.empty-hint { color: #999; font-size: 12px; line-height: 96px; }
-.sku-card { margin-top: 16px; }
-.sku-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.sku-tip { margin-left: 10px; color: #999; font-size: 12px; }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.page-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.page-header .el-button {
+  height: 42px;
+  border-radius: 14px;
+}
+
+.image-editor {
+  width: 100%;
+}
+
+.upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.batch-label {
+  display: inline-flex;
+}
+
+.image-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.image-item {
+  position: relative;
+  width: 100px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.image-item.cover {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-wash);
+}
+
+.thumb {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+}
+
+.image-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.image-actions :deep(.el-button) {
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+.cover-badge {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  padding: 2px 6px;
+  border-radius: 11px 0 10px 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.empty-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 96px;
+}
+
+.sku-card {
+  margin-top: 16px;
+}
+
+.sku-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sku-tip {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .page-header h3 {
+    font-size: 21px;
+  }
+
+  .sku-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sku-tip {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
 </style>

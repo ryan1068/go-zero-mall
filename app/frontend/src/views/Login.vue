@@ -129,7 +129,7 @@ function goMall() {
 .auth-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.04fr 0.96fr;
   background: var(--paper);
 }
 
@@ -140,61 +140,76 @@ function goMall() {
   align-items: center;
   justify-content: center;
   padding: 56px 64px;
-  color: #f7eff0;
+  color: var(--paper);
   background:
-    radial-gradient(circle at 78% 18%, rgba(201, 168, 106, 0.3), transparent 30%),
-    radial-gradient(circle at 16% 86%, rgba(163, 59, 74, 0.32), transparent 34%),
-    linear-gradient(145deg, #1d1719 0%, #2e2326 48%, #4a2229 100%);
+    radial-gradient(circle at 84% 12%, rgba(228, 87, 46, 0.52), transparent 40%),
+    radial-gradient(circle at 8% 92%, rgba(39, 77, 63, 0.55), transparent 42%),
+    var(--ink);
+}
+
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: -140px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(255, 246, 233, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .brand-panel::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.16;
-  background-image: radial-gradient(rgba(247, 239, 240, 0.6) 0.6px, transparent 0.6px);
-  background-size: 8px 8px;
+  opacity: 0.1;
+  background-image: radial-gradient(rgba(255, 246, 233, 0.55) 0.6px, transparent 0.6px);
+  background-size: 9px 9px;
   pointer-events: none;
 }
 
 .brand-panel-inner {
   position: relative;
   z-index: 2;
-  max-width: 480px;
+  width: 100%;
+  max-width: 460px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 38px;
 }
 
 .brand-copy .eyebrow {
   margin: 0 0 14px;
-  color: var(--gold);
+  color: var(--cream);
   font-size: 11px;
-  letter-spacing: 4px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  opacity: 0.85;
 }
 
 .brand-copy h1 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 46px;
-  line-height: 1.35;
-  letter-spacing: 6px;
+  line-height: 1.16;
+  letter-spacing: 0.2px;
   font-weight: 700;
 }
 
 .brand-copy .desc {
   margin: 20px 0 0;
-  color: rgba(247, 239, 240, 0.7);
-  font-size: 13px;
+  color: rgba(255, 246, 233, 0.64);
+  font-size: 14px;
   line-height: 1.9;
-  max-width: 380px;
+  max-width: 370px;
 }
 
 .brand-points {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: rgba(247, 239, 240, 0.76);
+  color: rgba(255, 246, 233, 0.72);
   font-size: 13px;
 }
 
@@ -204,24 +219,29 @@ function goMall() {
   gap: 10px;
 }
 
+.brand-points .seal-tag {
+  background: rgba(255, 246, 233, 0.12);
+  color: var(--paper);
+}
+
 .brand-seal {
   position: absolute;
-  right: -20px;
-  bottom: -8px;
-  width: 120px;
-  height: 120px;
+  right: -36px;
+  bottom: -44px;
+  width: 156px;
+  height: 156px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  border: 1px solid rgba(201, 168, 106, 0.45);
-  border-radius: 14px;
-  color: rgba(201, 168, 106, 0.7);
-  font-family: var(--font-serif);
+  border: 1px solid rgba(255, 246, 233, 0.16);
+  border-radius: 50%;
+  color: rgba(255, 246, 233, 0.26);
+  font-family: var(--font-display);
   font-size: 24px;
-  line-height: 1.5;
-  letter-spacing: 6px;
-  transform: rotate(-7deg);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
 }
 
 .form-panel {
@@ -230,32 +250,39 @@ function goMall() {
   justify-content: center;
   padding: 40px;
   background:
-    radial-gradient(circle at 88% 8%, rgba(201, 168, 106, 0.16), transparent 30%),
+    radial-gradient(circle at 92% 4%, rgba(228, 87, 46, 0.08), transparent 34%),
     var(--paper);
 }
 
 .form-card {
   width: 100%;
-  max-width: 400px;
-  padding: 40px;
+  max-width: 410px;
+  padding: 38px 40px;
   background: var(--card);
   border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-card :deep(.el-input__wrapper) {
   border-radius: 14px;
-  box-shadow: var(--shadow);
+  padding: 4px 14px;
 }
 
 .form-eyebrow {
   margin: 0 0 10px;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 11px;
-  letter-spacing: 3px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 .form-card h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 28px;
-  letter-spacing: 3px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   color: var(--ink);
 }
 
@@ -267,13 +294,15 @@ function goMall() {
 
 .form-error {
   margin-bottom: 16px;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .login-btn {
   width: 100%;
-  letter-spacing: 6px;
-  height: 44px;
+  height: 46px;
+  border-radius: 22px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
 }
 
 .form-links {
@@ -286,7 +315,7 @@ function goMall() {
 .form-hint {
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px dashed rgba(201, 168, 106, 0.3);
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
   line-height: 1.7;
@@ -299,11 +328,21 @@ function goMall() {
   }
 
   .brand-panel {
-    padding: 36px 24px;
+    padding: 30px 22px;
+  }
+
+  .brand-panel-inner {
+    gap: 20px;
   }
 
   .brand-copy h1 {
-    font-size: 34px;
+    font-size: 30px;
+  }
+
+  .brand-copy .desc {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.75;
   }
 
   .brand-points,
@@ -311,16 +350,17 @@ function goMall() {
     display: none;
   }
 
-  .brand-panel-inner {
-    gap: 24px;
-  }
-
   .form-panel {
     padding: 24px 16px 40px;
   }
 
   .form-card {
-    padding: 28px 22px;
+    padding: 26px 22px;
+    border-radius: 20px;
+  }
+
+  .form-card h2 {
+    font-size: 23px;
   }
 }
 </style>

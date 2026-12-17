@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import BrandLogo from '@/components/BrandLogo.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { listCategories, listProducts } from '@/api/product'
 import { formatPrice } from '@/utils/format'
@@ -12,10 +11,13 @@ const categories = ref<CategoryInfo[]>([])
 const products = ref<ProductInfo[]>([])
 const loading = ref(false)
 
-const flashProducts = computed(() => products.value.slice(0, 3))
-const featuredProducts = computed(() => products.value.slice(3))
 const topCategories = computed(() => categories.value.filter((cat) => cat.parent_id === 0))
-const childrenOf = (parentId: number) => categories.value.filter((cat) => cat.parent_id === parentId)
+const pickProducts = computed(() => products.value.slice(0, 4))
+const featurePicks = computed(() => products.value.slice(4, 7))
+const newProducts = computed(() => products.value.slice(7, 11))
+const heroImage = computed(() => products.value[0]?.cover_image || '/products/headphones.svg')
+const pickCountNumber = computed(() => String(pickProducts.value.length).padStart(2, '0'))
+const pickCountText = computed(() => `${pickCountNumber.value} 件好物`)
 
 async function load() {
   loading.value = true
@@ -35,113 +37,136 @@ function goCategory(id: number) {
   router.push({ path: '/mall/products', query: { category_id: id } })
 }
 
+function discountLabel(product: ProductInfo): string {
+  if (!product.original_price || product.original_price <= product.price) return ''
+  const fold = Math.round((product.price / product.original_price) * 10)
+  return fold < 10 ? `${fold} 折` : '特价'
+}
+
 onMounted(load)
 </script>
 
 <template>
   <div v-loading="loading" class="home">
-    <section class="home-hero">
-      <aside class="category-rail paper-card">
-        <div class="rail-title">全部分类</div>
-        <div v-for="cat in topCategories" :key="cat.id" class="rail-wrap">
-          <a href="javascript:;" class="rail-item" @click="goCategory(cat.id)">
-            <span>{{ cat.name }}</span>
-            <span class="arrow">›</span>
-          </a>
-          <div v-if="childrenOf(cat.id).length" class="rail-flyout">
-            <div class="flyout-head">{{ cat.name }}</div>
-            <a
-              v-for="child in childrenOf(cat.id)"
-              :key="child.id"
-              href="javascript:;"
-              class="flyout-item"
-              @click="goCategory(child.id)"
-            >
-              {{ child.name }}
-            </a>
+    <div class="chips">
+      <span class="cat-label">CATEGORIES</span>
+      <button type="button" class="chip on" @click="router.push('/mall/products')">
+        <span class="dot" />全部
+      </button>
+      <button
+        v-for="cat in topCategories"
+        :key="cat.id"
+        type="button"
+        class="chip"
+        @click="goCategory(cat.id)"
+      >
+        {{ cat.name }}
+      </button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <b>WEEKLY EDIT</b>
+          <em>·</em>
+          <span>第 12 期 · 周末精选</span>
+        </div>
+        <h1>把好物<br />收进时光里</h1>
+        <p class="desc">
+          慢慢挑，认真选，买得安心。<br />
+          <span>图书 · 数码 · 食品 · 生活好物</span><span class="desc-extra">，每一件都值得留下来。</span>
+        </p>
+        <div class="cta">
+          <button type="button" class="hero-btn" @click="router.push('/mall/products')">
+            开始逛逛 <i>→</i>
+          </button>
+          <a class="hero-link" @click="router.push('/mall/products?sort=newest')">看看本周上新</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="ring r1" />
+        <span class="ring r2" />
+        <div class="art">
+          <img :src="heroImage" alt="" />
+        </div>
+        <div class="stamp">拾光<br />精选</div>
+        <div class="chipf">
+          <b>今日精选 · {{ pickCountNumber }} 件</b>
+          <small>编辑逐件挑过的好物</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec sec-pick">
+      <div>
+        <h2>今日精选</h2>
+        <div class="sub">EDITOR'S PICK · {{ pickCountText }}</div>
+      </div>
+      <a href="javascript:;" class="more" @click="router.push('/mall/products')">全部 <span>›</span></a>
+    </div>
+    <div v-if="pickProducts.length" class="grid">
+      <ProductCard v-for="product in pickProducts" :key="product.id" :product="product" />
+    </div>
+    <el-empty v-else description="好物正在上架中" />
+
+    <section class="feature">
+      <span class="fg" />
+      <span class="fg2" />
+      <div class="txt">
+        <div class="kicker">LIMITED TIME · 限时好物</div>
+        <div class="ttl">今晚 8 点开抢<br />好价只留 24 小时</div>
+        <div class="meta">三件精选 · 低至 6 折<span class="meta-extra"> · 售完即止</span></div>
+      </div>
+      <div v-if="featurePicks.length" class="picks">
+        <div
+          v-for="product in featurePicks"
+          :key="product.id"
+          class="pick"
+          @click="router.push(`/mall/product/${product.id}`)"
+        >
+          <div class="im">
+            <img :src="product.cover_image || '/products/book.svg'" :alt="product.name" loading="lazy" />
+          </div>
+          <div class="nm">{{ product.name }}</div>
+          <div class="pr">
+            <b><small>¥</small>{{ formatPrice(product.price) }}</b>
+            <span v-if="discountLabel(product)" class="off">{{ discountLabel(product) }}</span>
           </div>
         </div>
-        <a href="javascript:;" class="rail-item" @click="router.push('/mall/products')">
-          <span>全部好物</span>
-          <span class="arrow">›</span>
-        </a>
-        <div class="rail-foot">拾光精选 · 品质可溯</div>
-      </aside>
-
-      <div class="hero-banner">
-        <div class="banner-seal">拾光</div>
-        <div class="banner-copy">
-          <p class="eyebrow">SHIGUANG SELECT · 拾光精选</p>
-          <h1>把好物<br />收进时光里</h1>
-          <p class="desc">图书 · 数码 · 食品 · 生活好物<br />慢慢挑，认真选，买得安心。</p>
-          <el-button size="large" class="banner-btn" @click="router.push('/mall/products')">
-            立即逛逛
-          </el-button>
-        </div>
-        <div class="banner-grain" />
       </div>
-
-      <aside class="hero-side">
-        <div class="side-card paper-card">
-          <div class="side-title">今日推荐</div>
-          <template v-if="products.length">
-            <div class="today-product" @click="router.push(`/mall/product/${products[0].id}`)">
-              <img :src="products[0].cover_image || '/products/book.svg'" :alt="products[0].name" />
-              <div>
-                <h3>{{ products[0].name }}</h3>
-                <div class="price-text"><span class="price-symbol">¥</span>{{ formatPrice(products[0].price) }}</div>
-              </div>
-            </div>
-          </template>
-          <p v-else class="side-empty">今日好物正在上架</p>
-          <div class="gold-line" />
-          <div class="side-note">拾光严选 · 每日精选</div>
-        </div>
-
-        <div class="side-card paper-card service-card">
-          <div class="side-title">服务承诺</div>
-          <div class="service-item"><span class="seal-tag seal-tag--gold">正品</span><span>精选供应链，品质可溯</span></div>
-          <div class="service-item"><span class="seal-tag seal-tag--gold">包邮</span><span>满额包邮，48 小时发货</span></div>
-          <div class="service-item"><span class="seal-tag seal-tag--gold">售后</span><span>七天无理由退换</span></div>
-        </div>
-      </aside>
+      <button type="button" class="feature-btn" @click="router.push('/mall/products?sort=sales')">
+        去看看 →
+      </button>
     </section>
 
-    <section class="section">
-      <div class="section-heading">
-        <div>
-          <h2>限时好物</h2>
-          <p>LIMITED TIME · 今日限定好价</p>
+    <div class="sec sec-new">
+      <div>
+        <h2>新品上架</h2>
+        <div class="sub">JUST IN · 本周新到</div>
+      </div>
+      <a href="javascript:;" class="more" @click="router.push('/mall/products?sort=newest')">全部 <span>›</span></a>
+    </div>
+    <div v-if="newProducts.length" class="strip">
+      <div
+        v-for="product in newProducts"
+        :key="product.id"
+        class="mini"
+        @click="router.push(`/mall/product/${product.id}`)"
+      >
+        <div class="im">
+          <img :src="product.cover_image || '/products/book.svg'" :alt="product.name" loading="lazy" />
         </div>
-        <el-link type="primary" @click="router.push('/mall/products?sort=sales')">更多好物 ›</el-link>
-      </div>
-      <div class="product-grid">
-        <ProductCard v-for="product in flashProducts" :key="product.id" :product="product" />
-      </div>
-    </section>
-
-    <section class="brand-story">
-      <BrandLogo size="lg" subtitle="把好物收进时光里" light />
-      <div class="story-copy">
-        <h2>拾光，是一种认真生活的态度</h2>
-        <p>我们相信，好的东西值得被慢慢挑选，也值得被长久使用。拾光严选从图书、数码到食品，只把经得起时间的好物带给你。</p>
-      </div>
-      <div class="story-seal">拾光<br />严选</div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <div>
-          <h2>拾光精选</h2>
-          <p>SHIGUANG PICKS · 认真挑过的每一件</p>
+        <div class="mini-copy">
+          <div class="nm">{{ product.name }}</div>
+          <div class="ds">{{ product.subtitle || '拾光严选 · 品质好物' }}</div>
+          <div class="pr">
+            <b>¥{{ formatPrice(product.price) }}</b>
+            <s v-if="product.original_price > product.price">¥{{ formatPrice(product.original_price) }}</s>
+          </div>
         </div>
-        <el-link type="primary" @click="router.push('/mall/products')">查看全部 ›</el-link>
       </div>
-      <el-empty v-if="!featuredProducts.length" description="好物正在上架中" />
-      <div v-else class="product-grid">
-        <ProductCard v-for="product in featuredProducts" :key="product.id" :product="product" />
-      </div>
-    </section>
+    </div>
+    <el-empty v-else description="新品正在上架中" />
   </div>
 </template>
 
@@ -149,394 +174,852 @@ onMounted(load)
 .home {
   display: flex;
   flex-direction: column;
-  gap: 30px;
 }
 
-.home-hero {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 270px;
-  gap: 16px;
-}
-
-.category-rail {
-  position: relative;
-  z-index: 5;
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-}
-
-.rail-wrap {
-  position: relative;
-}
-
-.rail-flyout {
+.cat-label {
   display: none;
-  position: absolute;
-  left: 100%;
-  top: -1px;
-  width: 240px;
-  padding: 12px 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  z-index: 30;
 }
 
-.rail-wrap:hover .rail-flyout {
-  display: block;
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.flyout-head {
-  padding-bottom: 8px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 17px;
+  border: 1px solid var(--line2);
+  font-size: 13px;
+  color: var(--ink2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.chip:hover {
+  border-color: var(--ink2);
   color: var(--ink);
 }
 
-.flyout-item {
-  display: block;
-  padding: 7px 6px;
-  border-radius: 4px;
-  color: var(--ink-soft);
-  font-size: 13px;
+.chip.on {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  font-weight: 600;
 }
 
-.flyout-item:hover {
-  color: var(--brand);
-  background: rgba(163, 59, 74, 0.05);
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 6px;
 }
 
-.rail-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  padding: 4px 10px 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.rail-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 10px;
-  color: var(--ink-soft);
-  font-size: 14px;
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.22);
-}
-
-.rail-item:hover {
-  color: var(--brand);
-  background: rgba(163, 59, 74, 0.04);
-}
-
-.arrow {
-  color: var(--gold);
-}
-
-.rail-foot {
-  margin-top: auto;
-  padding: 16px 10px 4px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.hero-banner {
+.hero {
   position: relative;
   overflow: hidden;
+  margin: 0 0 26px;
+  border-radius: 28px;
+  background: linear-gradient(142deg, #ee7246 0%, #da4a22 58%, #b93a15 100%);
+  color: var(--cream);
+  padding: 22px;
+  box-shadow: 0 16px 32px rgba(190, 60, 20, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   min-height: 330px;
-  border-radius: 12px;
-  padding: 42px 48px;
-  color: #f7eff0;
-  background:
-    radial-gradient(circle at 82% 22%, rgba(201, 168, 106, 0.32), transparent 34%),
-    linear-gradient(135deg, #7a2733 0%, #a33b4a 48%, #5c1c26 100%);
-  box-shadow: var(--shadow);
 }
 
-.banner-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 420px;
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: rgba(247, 239, 240, 0.72);
-}
-
-.hero-banner h1 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 42px;
-  line-height: 1.28;
-  letter-spacing: 6px;
-  font-weight: 700;
-}
-
-.desc {
-  margin: 18px 0 26px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: rgba(247, 239, 240, 0.8);
-}
-
-.banner-btn {
-  background: #f7eff0;
-  border-color: #f7eff0;
-  color: var(--brand-deep);
-  font-family: var(--font-serif);
-  letter-spacing: 4px;
-}
-
-.banner-btn:hover {
-  background: #fff;
-  border-color: #fff;
-  color: var(--brand-deep);
-}
-
-.banner-seal {
+.ring {
   position: absolute;
-  right: 32px;
-  bottom: 26px;
-  width: 104px;
-  height: 104px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid rgba(247, 239, 240, 0.4);
-  border-radius: 14px;
-  color: rgba(247, 239, 240, 0.48);
-  font-family: var(--font-serif);
-  font-size: 30px;
-  letter-spacing: 8px;
-  transform: rotate(-6deg);
-}
-
-.banner-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.18;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.6px, transparent 0.6px);
-  background-size: 7px 7px;
+  border: 1px solid rgba(255, 246, 233, 0.25);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.hero-side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.ring.r1 {
+  width: 250px;
+  height: 250px;
+  right: -96px;
+  top: -86px;
 }
 
-.side-card {
-  padding: 16px;
+.ring.r2 {
+  width: 170px;
+  height: 170px;
+  right: -56px;
+  top: -46px;
+  border-color: rgba(255, 246, 233, 0.18);
 }
 
-.side-title {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+.hero-copy {
+  position: relative;
+  z-index: 1;
 }
 
-.today-product {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  cursor: pointer;
-}
-
-.today-product img {
-  width: 66px;
-  height: 66px;
-  object-fit: contain;
-  background: #fbf6ee;
-  border-radius: 6px;
-}
-
-.today-product h3 {
-  margin: 0 0 6px;
-  font-family: var(--font-serif);
-  font-size: 14px;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.today-product .price-text {
-  font-size: 20px;
-}
-
-.side-empty {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.side-note {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.service-card {
-  flex: 1;
-}
-
-.service-item {
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  font-weight: 600;
+  opacity: 0.9;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 0;
-  color: var(--ink-soft);
+}
+
+.eyebrow b {
+  font-weight: 700;
+}
+
+.eyebrow em {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.hero h1 {
+  margin-top: 44px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.desc {
+  margin-top: 12px;
   font-size: 12px;
-  border-bottom: 1px dashed rgba(201, 168, 106, 0.22);
+  line-height: 1.7;
+  color: rgba(255, 246, 233, 0.86);
+  letter-spacing: 0.3px;
 }
 
-.service-item:last-child {
-  border-bottom: none;
+.desc-extra {
+  display: none;
 }
 
-.section {
-  min-height: 40px;
+.cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
 }
 
-.product-grid {
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  border: none;
+  border-radius: 22px;
+  padding: 0 18px;
+  height: 42px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 18px rgba(90, 25, 5, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hero-btn i {
+  font-style: normal;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  place-items: center;
+  font-size: 11px;
+  line-height: 1;
 }
 
-.brand-story {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-  padding: 30px 38px;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 88% 20%, rgba(163, 59, 74, 0.24), transparent 30%),
-    var(--ink);
-  color: rgba(247, 239, 240, 0.82);
-  box-shadow: var(--shadow);
+.hero-link {
+  display: none;
 }
 
-.story-copy {
-  flex: 1;
+.hero-art {
+  display: contents;
 }
 
-.story-copy h2 {
-  margin: 0 0 10px;
-  font-family: var(--font-serif);
-  color: var(--gold);
-  font-size: 22px;
-  letter-spacing: 2px;
+.art {
+  position: absolute;
+  right: -30px;
+  bottom: -34px;
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  transform: rotate(-9deg);
+  box-shadow: 0 18px 30px rgba(90, 25, 5, 0.3);
 }
 
-.story-copy p {
-  margin: 0;
-  line-height: 1.9;
-  font-size: 13px;
+.art img {
+  width: 146px;
+  height: 110px;
+  border-radius: 16px;
+  display: block;
+  object-fit: cover;
 }
 
-.story-seal {
-  width: 92px;
-  height: 92px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.stamp {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 246, 233, 0.55);
+  color: rgba(255, 246, 233, 0.9);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1.25;
   text-align: center;
-  border: 1px solid rgba(201, 168, 106, 0.55);
-  border-radius: 10px;
-  color: var(--gold);
-  font-family: var(--font-serif);
-  font-size: 20px;
-  line-height: 1.5;
-  letter-spacing: 4px;
-  transform: rotate(-4deg);
+  letter-spacing: 1px;
+  transform: rotate(8deg);
 }
 
-@media (max-width: 1050px) {
-  .home-hero {
-    grid-template-columns: 190px minmax(0, 1fr);
-  }
-
-  .hero-side {
-    grid-column: 1 / -1;
-    flex-direction: row;
-  }
-
-  .hero-side .side-card {
-    flex: 1;
-  }
+.chipf {
+  display: none;
 }
 
-@media (max-width: 900px) {
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.sec {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-@media (max-width: 720px) {
-  .home-hero {
-    grid-template-columns: 1fr;
+.sec h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  letter-spacing: 0.3px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.sec .sub {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.sec .more {
+  font-size: 12px;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.sec .more span {
+  opacity: 0.5;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.feature {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 26px;
+  border-radius: 24px;
+  background: var(--pine);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 20px;
+}
+
+.feature .fg {
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 246, 233, 0.07);
+}
+
+.feature .fg2 {
+  display: none;
+}
+
+.feature .txt {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.feature .kicker {
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.feature .ttl {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+
+.feature .meta {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.meta-extra {
+  display: none;
+}
+
+.picks {
+  display: none;
+}
+
+.feature-btn {
+  position: relative;
+  z-index: 1;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.mini {
+  flex: 0 0 118px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px;
+  cursor: pointer;
+}
+
+.strip .mini:nth-child(n + 4) {
+  display: none;
+}
+
+.mini .im {
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #efe6d6;
+}
+
+.mini .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.86);
+}
+
+.mini .ds {
+  display: none;
+}
+
+.mini .nm {
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini .pr {
+  margin-top: 3px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.mini .pr b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mini .pr s {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .home > .hero {
+    order: 1;
   }
 
-  .product-grid {
-    grid-template-columns: 1fr;
+  .home > .chips {
+    order: 2;
   }
 
-  .category-rail {
-    flex-direction: row;
-    flex-wrap: wrap;
+  .home > .sec-pick {
+    order: 3;
+  }
+
+  .home > .grid {
+    order: 4;
+  }
+
+  .home > .feature {
+    order: 5;
+  }
+
+  .home > .sec-new {
+    order: 6;
+  }
+
+  .home > .strip {
+    order: 7;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 0;
+    height: 470px;
+    min-height: 0;
+    padding: 0;
+    margin-bottom: 0;
+    border-radius: 34px;
+    background: linear-gradient(135deg, #f0794d 0%, #e4572e 46%, #bc3c16 100%);
+    box-shadow: 0 26px 48px rgba(190, 60, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-copy {
+    padding: 54px 0 50px 58px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-art {
+    display: block;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.8px;
+    gap: 9px;
+  }
+
+  .hero h1 {
+    margin-top: 68px;
+    font-size: 76px;
+    line-height: 1.06;
+    letter-spacing: -1.5px;
+  }
+
+  .desc {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.75;
+    letter-spacing: 0.4px;
+  }
+
+  .desc-extra {
+    display: inline;
+  }
+
+  .cta {
+    margin-top: 34px;
+    gap: 20px;
+  }
+
+  .hero-btn {
+    height: 54px;
+    padding: 0 24px;
+    font-size: 15.5px;
+    border-radius: 26px;
+    gap: 10px;
+  }
+
+  .hero-btn i {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .hero-link {
+    display: inline-block;
+    font-size: 14px;
+    color: rgba(255, 246, 233, 0.9);
+    border-bottom: 1px solid rgba(255, 246, 233, 0.4);
+    padding-bottom: 2px;
+    cursor: pointer;
+  }
+
+  .ring.r1 {
+    width: 440px;
+    height: 440px;
+    right: -110px;
+    top: -40px;
+  }
+
+  .ring.r2 {
+    width: 310px;
+    height: 310px;
+    right: -46px;
+    top: 22px;
+    border-color: rgba(255, 246, 233, 0.17);
+  }
+
+  .art {
+    right: 96px;
+    top: 88px;
+    bottom: auto;
+    width: 300px;
+    height: 300px;
+    transform: rotate(-8deg);
+    box-shadow: 0 26px 40px rgba(90, 25, 5, 0.28);
+    z-index: 2;
+  }
+
+  .art img {
+    width: 256px;
+    height: 192px;
+    border-radius: 22px;
+  }
+
+  .stamp {
+    right: 44px;
+    top: 44px;
+    width: 74px;
+    height: 74px;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 1.5px;
+    transform: rotate(9deg);
+    z-index: 3;
+  }
+
+  .chipf {
+    display: block;
+    position: absolute;
+    left: 26px;
+    bottom: 30px;
+    z-index: 3;
+    background: rgba(255, 246, 233, 0.14);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 246, 233, 0.3);
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .chipf b {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .chipf small {
+    opacity: 0.8;
+    font-size: 11px;
+  }
+
+  .chips {
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 6px;
+    overflow: visible;
+  }
+
+  .cat-label {
+    display: inline;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .chip {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 20px;
+    font-size: 14px;
+  }
+
+  .dot {
+    margin-right: 7px;
+  }
+
+  .sec {
+    margin: 52px 0 20px;
+  }
+
+  .sec h2 {
+    font-size: 34px;
+    letter-spacing: 0.5px;
+  }
+
+  .sec .sub {
+    font-size: 10px;
+    letter-spacing: 2.4px;
+    margin-top: 8px;
+  }
+
+  .sec .more {
+    font-size: 13.5px;
     gap: 4px;
   }
 
-  .rail-flyout {
-    display: none !important;
+  .sec .more span {
+    font-size: 16px;
   }
 
-  .rail-title,
-  .rail-foot {
-    flex-basis: 100%;
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 0;
   }
 
-  .rail-item {
-    border-bottom: none;
-    padding: 8px 10px;
+  .feature {
+    margin: 54px 0 0;
+    border-radius: 30px;
+    gap: 28px;
+    padding: 34px 38px;
+    min-height: 196px;
   }
 
-  .hero-banner {
-    min-height: 280px;
-    padding: 30px 24px;
+  .feature .fg {
+    right: -60px;
+    top: -140px;
+    width: 420px;
+    height: 420px;
   }
 
-  .hero-banner h1 {
+  .feature .fg2 {
+    display: block;
+    position: absolute;
+    right: 120px;
+    bottom: -190px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 246, 233, 0.14);
+  }
+
+  .feature .kicker {
+    font-size: 10.5px;
+    letter-spacing: 2.6px;
+  }
+
+  .feature .ttl {
     font-size: 32px;
+    margin-top: 10px;
+    line-height: 1.28;
+    letter-spacing: 0.3px;
   }
 
-  .banner-seal {
-    width: 72px;
-    height: 72px;
-    font-size: 20px;
+  .feature .meta {
+    font-size: 13px;
+    margin-top: 10px;
   }
 
-  .hero-side {
-    flex-direction: column;
+  .meta-extra {
+    display: inline;
   }
 
-  .brand-story {
-    flex-direction: column;
-    text-align: center;
-    padding: 26px 20px;
+  .picks {
+    display: flex;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pick {
+    width: 172px;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 10px 10px 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pick .im {
+    height: 86px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #efe6d6;
+  }
+
+  .pick .im img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.86);
+  }
+
+  .pick .nm {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pick .pr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .pick .pr b {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .pick .pr b small {
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 1px;
+  }
+
+  .pick .off {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #fbe7de;
+    border-radius: 8px;
+    padding: 2px 6px;
+  }
+
+  .feature-btn {
+    font-size: 14px;
+    padding: 14px 22px;
+    border-radius: 20px;
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    overflow: visible;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+  }
+
+  .strip .mini:nth-child(n + 4) {
+    display: flex;
+  }
+
+  .mini {
+    flex: initial;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 22px;
+    padding: 12px 12px 16px;
+  }
+
+  .mini .im {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+    flex: 0 0 82px;
+    margin: 0;
+  }
+
+  .mini-copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mini .nm {
+    font-size: 14px;
+    margin-top: 0;
+  }
+
+  .mini .ds {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini .pr {
+    margin-top: 6px;
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: normal;
+  }
+
+  .mini .pr b {
+    font-size: 16px;
+  }
+
+  .mini .pr s {
+    display: none;
   }
 }
 </style>

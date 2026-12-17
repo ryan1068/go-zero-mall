@@ -129,7 +129,7 @@ onMounted(async () => {
             clearable
             @keyup.enter="search"
           />
-          <el-button type="primary" @click="search">搜 索</el-button>
+          <el-button type="primary" @click="search">搜索</el-button>
           <el-button text @click="reset">重置</el-button>
         </div>
       </div>
@@ -175,7 +175,7 @@ onMounted(async () => {
 .product-list-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .page-head {
@@ -187,43 +187,51 @@ onMounted(async () => {
 
 .page-head h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 30px;
-  letter-spacing: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   color: var(--ink);
 }
 
 .page-head p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
 }
 
 .result-count {
-  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
   font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .filter-panel {
-  padding: 18px 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .filter-row {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 32px;
+  min-height: 34px;
 }
 
 .filter-label {
   width: 44px;
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .chips {
@@ -234,14 +242,14 @@ onMounted(async () => {
 
 .chip {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--card);
   color: var(--ink-soft);
   padding: 6px 16px;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
-  font-family: var(--font-sans);
-  transition: all 0.18s ease;
+  font-weight: 500;
+  transition: all 0.16s ease;
 }
 
 .chip:hover {
@@ -250,9 +258,10 @@ onMounted(async () => {
 }
 
 .chip.active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fffefa;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
 }
 
 .search-row {
@@ -263,13 +272,13 @@ onMounted(async () => {
 }
 
 .sort-row {
-  border-top: 1px dashed rgba(201, 168, 106, 0.28);
-  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
 }
 
 .sort-tabs {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -277,10 +286,12 @@ onMounted(async () => {
   border: none;
   background: transparent;
   color: var(--ink-soft);
-  padding: 5px 12px;
-  border-radius: 4px;
+  padding: 6px 13px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
+  font-weight: 500;
+  transition: all 0.16s ease;
 }
 
 .sort-tabs button:hover {
@@ -288,15 +299,15 @@ onMounted(async () => {
 }
 
 .sort-tabs button.active {
-  background: rgba(163, 59, 74, 0.08);
-  color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-deep);
   font-weight: 600;
 }
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .pagination {
@@ -309,12 +320,21 @@ onMounted(async () => {
   .page-head {
     align-items: flex-start;
     flex-direction: column;
+    gap: 10px;
+  }
+
+  .page-head h1 {
+    font-size: 26px;
+  }
+
+  .filter-panel {
+    padding: 16px;
   }
 
   .filter-row {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
 
   .filter-label {
@@ -323,6 +343,17 @@ onMounted(async () => {
 
   .search-row {
     width: 100%;
+    max-width: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pagination {
+    justify-content: center;
   }
 }
+
 </style>
