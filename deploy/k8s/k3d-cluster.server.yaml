@@ -15,6 +15,10 @@ ports:
   - port: 28081:30081
     nodeFilters:
       - loadbalancer
+  # 前端预览（hostPath /opt/mall-preview，frontend-preview 服务，临时看改动用）
+  - port: 28082:30082
+    nodeFilters:
+      - loadbalancer
   # gateway 与 API 保持 ClusterIP，仅经前端 nginx 访问
   # 预留给后续 Ingress
   - port: 28090:80

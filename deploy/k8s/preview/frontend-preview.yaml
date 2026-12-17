@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-preview
+  namespace: mall
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-preview
+  template:
+    metadata:
+      labels:
+        app: frontend-preview
+    spec:
+      containers:
+        - name: frontend
+          image: frontend:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: dist
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: dist
+          hostPath:
+            path: /opt/mall-preview
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-preview
+  namespace: mall
+spec:
+  type: NodePort
+  selector:
+    app: frontend-preview
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30082
