@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import BrandLogo from '@/components/BrandLogo.vue'
 import { useUserStore } from '@/stores/user'
-import { isAdminMode, mallUrl, openInNewTab } from '@/utils/portal'
+import { ADMIN_PORT, isAdminMode, mallUrl, openInNewTab } from '@/utils/portal'
 import { passwordRule } from '@/utils/validation'
 
 const router = useRouter()
@@ -150,7 +150,7 @@ async function handleRegister() {
           <el-link type="primary" @click="router.push('/login')">已有账号？去登录</el-link>
           <el-link @click="goMall">先去逛逛</el-link>
         </div>
-        <div class="form-hint">管理后台请访问 :8080</div>
+        <div class="form-hint">管理后台请访问 :{{ ADMIN_PORT }}</div>
       </div>
     </section>
   </div>

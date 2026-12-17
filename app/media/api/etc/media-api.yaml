@@ -1,7 +1,7 @@
 Name: media-api
 Host: 0.0.0.0
 Port: 8003
-Mode: dev
+Mode: pro
 Jwt:
   Secret: ${JWT_SECRET}
 Upload:

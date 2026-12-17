@@ -5,10 +5,13 @@ WORKDIR /app
 
 # 利用 Docker 缓存层：先装依赖
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm config set registry https://registry.npmmirror.com && npm ci
 
 # 再拷贝源码构建
 COPY . .
+ARG VITE_ADMIN_PORT=8080
+ARG VITE_MALL_PORT=8081
+ENV VITE_ADMIN_PORT=${VITE_ADMIN_PORT} VITE_MALL_PORT=${VITE_MALL_PORT}
 RUN npm run build
 
 

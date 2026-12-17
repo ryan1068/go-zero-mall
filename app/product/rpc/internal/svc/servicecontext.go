@@ -13,19 +13,21 @@ type ServiceContext struct {
 	Config config.Config
 	DB     sqlx.SqlConn
 
-	CategoryModel   model.CategoryModel
-	ProductModel    model.ProductModel
-	ProductSkuModel model.ProductSkuModel
+	CategoryModel      model.CategoryModel
+	ProductModel       model.ProductModel
+	ProductSkuModel    model.ProductSkuModel
+	AdminAuditLogModel model.AdminAuditLogModel
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	conn := sqlx.MustNewConn(c.Mysql, sqlx.WithAcceptable(acceptable))
 	return &ServiceContext{
-		Config:          c,
-		DB:              conn,
-		CategoryModel:   model.NewCategoryModel(conn),
-		ProductModel:    model.NewProductModel(conn),
-		ProductSkuModel: model.NewProductSkuModel(conn),
+		Config:             c,
+		DB:                 conn,
+		CategoryModel:      model.NewCategoryModel(conn),
+		ProductModel:       model.NewProductModel(conn),
+		ProductSkuModel:    model.NewProductSkuModel(conn),
+		AdminAuditLogModel: model.NewAdminAuditLogModel(conn),
 	}
 }
 

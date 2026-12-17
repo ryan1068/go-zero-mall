@@ -32,5 +32,6 @@ func (l *DeleteSkuLogic) DeleteSku(in *product.SkuIdReq) (*product.BaseResp, err
 	if affected == 0 {
 		return &product.BaseResp{Code: errcode.NotFound, Msg: errcode.Msg(errcode.NotFound)}, nil
 	}
+	audit(l.ctx, l.svcCtx, "delete_sku", "sku", in.Id, "")
 	return &product.BaseResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success)}, nil
 }

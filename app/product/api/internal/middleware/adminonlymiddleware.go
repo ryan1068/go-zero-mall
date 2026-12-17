@@ -21,6 +21,9 @@ func (m *AdminOnlyMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			writeForbidden(w, "无权限")
 			return
 		}
+		if userID, ok := auth.UserID(r.Context()); ok {
+			r = r.WithContext(auth.InjectUserID(r.Context(), userID))
+		}
 		next(w, r)
 	}
 }

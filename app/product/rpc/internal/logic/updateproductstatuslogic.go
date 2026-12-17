@@ -2,6 +2,7 @@ package logic
 
 import (
 	"context"
+	"fmt"
 
 	"go-zero-demo/pkg/errcode"
 	"go-zero-demo/product-rpc/internal/svc"
@@ -32,5 +33,6 @@ func (l *UpdateProductStatusLogic) UpdateProductStatus(req *product.UpdateProduc
 	if affected == 0 {
 		return &product.BaseResp{Code: errcode.NotFound, Msg: errcode.Msg(errcode.NotFound)}, nil
 	}
+	audit(l.ctx, l.svcCtx, "update_product_status", "product", req.Id, fmt.Sprintf("status=%d", req.Status))
 	return &product.BaseResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success)}, nil
 }

@@ -1,7 +1,7 @@
 Name: product-api
 Host: 0.0.0.0
 Port: 8002
-Mode: dev
+Mode: pro
 ProductRpcConf:
   Etcd:
     Hosts:

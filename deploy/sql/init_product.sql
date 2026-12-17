@@ -139,3 +139,16 @@ INSERT INTO `category` (`id`, `parent_id`, `name`, `icon`, `sort`, `status`) VAL
 (23, 6, '配饰', '', 20, 1),
 (24, 7, '瑜伽健身', '', 30, 1),
 (25, 7, '户外运动', '', 20, 1);
+-- 商品服务管理端操作审计（与用户服务 admin_audit_log 结构保持一致）
+CREATE TABLE IF NOT EXISTS `admin_audit_log` (
+  `id`          bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `admin_id`    bigint NOT NULL COMMENT '操作人 ID',
+  `action`      varchar(64) NOT NULL COMMENT '动作',
+  `target_type` varchar(32) NOT NULL COMMENT '目标类型',
+  `target_id`   bigint NOT NULL DEFAULT 0 COMMENT '目标 ID',
+  `detail`      varchar(512) NOT NULL DEFAULT '' COMMENT '详情',
+  `created_at`  datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_admin_created` (`admin_id`, `created_at`),
+  KEY `idx_target` (`target_type`, `target_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理端操作审计';

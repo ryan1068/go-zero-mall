@@ -52,5 +52,6 @@ func (l *DeleteCategoryLogic) DeleteCategory(in *product.CategoryReq) (*product.
 	if affected == 0 {
 		return &product.BaseResp{Code: errcode.NotFound, Msg: errcode.Msg(errcode.NotFound)}, nil
 	}
+	audit(l.ctx, l.svcCtx, "delete_category", "category", id, "")
 	return &product.BaseResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success)}, nil
 }

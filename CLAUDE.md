@@ -24,6 +24,7 @@ deploy/       → 部署脚本 + 数据库模型
 
 - 服务：`make run-*`；测试：`make test`；全量校验：`make check`
 - 生成：`make gen-*-api` / `make gen-model`；前端：`cd app/frontend && npm run dev`
+- 部署：`make compose-on/off` 与 `make k8s-start/stop`；两套环境端口冲突（8080/8081），不能同时启动
 - 其余见 `Makefile` 与 `README.md`
 
 ## 项目铁律（Superpowers code-review 会据此检查）
@@ -35,6 +36,8 @@ deploy/       → 部署脚本 + 数据库模型
 - 密码/密钥不能硬编码或打印到日志
 - 数据库查询必须带索引条件，禁止 `SELECT *`
 - Go 命名遵循官方规范，Vue 组件用 PascalCase
+- 部署相关改动必须同时同步 `docker-compose.yml` 与 `deploy/k8s/`，两边保持一致
+- 搜索/筛选表单与列表不要用原始 ID（用户 ID、操作人 ID、分类 ID 等），用名称、单号或状态
 
 ## Git Commit 规范
 
@@ -43,6 +46,14 @@ deploy/       → 部署脚本 + 数据库模型
 示例：`feat(order): 新增订单创建接口` / `fix(user): 修复登录 token 过期`
 
 分支命名：`feat/<功能>`、`fix/<问题>`、`refactor/<模块>`
+
+## 规则索引（按工作目录自动加载）
+
+- `app/CLAUDE.md` — Go 后端：go-zero 用法、生成文件边界、logic 与测试要求
+- `app/frontend/CLAUDE.md` — Vue3：组件、状态、请求、路由与样式
+- `deploy/script/mysql/CLAUDE.md` — 数据库设计、索引、模型生成、迁移规范（**改 schema 前必读**）
+- `docs/CLAUDE.md` — 文档位置、API 文档、注释规范
+- `deploy/mcp-server-mysql/` — 上游 vendored 副本，不适用本项目规范；构建与用法见其 `README.md`
 
 ## 技术规范
 

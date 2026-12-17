@@ -110,8 +110,10 @@ frontend-dev:
 frontend-build:
 	cd app/frontend && npm run build
 
+K3D_CONFIG ?= deploy/k8s/k3d-cluster.yaml
+
 k8s-up:
-	k3d cluster create --config deploy/k8s/k3d-cluster.yaml --registry-config deploy/k8s/registries.yaml
+	k3d cluster create --config $(K3D_CONFIG) --registry-config deploy/k8s/registries.yaml
 	kubectl create namespace mall --dry-run=client -o yaml | kubectl apply -f -
 
 k8s-down:
@@ -160,6 +162,10 @@ k8s-deploy: k8s-secrets k8s-config
 ifneq ($(RESTORE),0)
 	FORCE=$(FORCE) ./scripts/k8s-restore-db.sh "$(DB_BACKUP)"
 endif
+	@for f in deploy/script/mysql/V*.sql; do \
+		echo ">>> applying $$f"; \
+		kubectl -n mall exec -i mysql-0 -- sh -c 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4' < "$$f"; \
+	done
 	kubectl apply -f deploy/k8s/base/apps.yaml
 	kubectl apply -f deploy/k8s/base/frontend.yaml
 	@for d in $$(kubectl -n mall get deployment -o name); do kubectl -n mall rollout restart $$d; done

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"strconv"
 	"strings"
 
 	"go-zero-demo/pkg/errcode"
@@ -87,5 +88,10 @@ func (l *SaveSkuLogic) SaveSku(in *product.SaveSkuReq) (*product.SkuResp, error)
 		l.Errorf("query saved sku failed: %v", err)
 		return nil, err
 	}
+	action := "update_sku"
+	if in.Id == 0 {
+		action = "create_sku"
+	}
+	audit(l.ctx, l.svcCtx, action, "sku", int64(id), "sku_code="+skuCode+" product_id="+strconv.FormatInt(in.ProductId, 10))
 	return &product.SkuResp{Code: errcode.Success, Msg: errcode.Msg(errcode.Success), Data: toSkuInfo(stored)}, nil
 }

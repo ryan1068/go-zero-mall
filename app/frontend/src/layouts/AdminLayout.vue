@@ -249,4 +249,11 @@ async function submitPassword() {
   background: transparent;
   padding: 22px;
 }
+
+/* 窄屏隐藏重复的站点标题，避免被右侧操作项挤压成竖排 */
+@media (max-width: 768px) {
+  .header-title {
+    display: none;
+  }
+}
 </style>
