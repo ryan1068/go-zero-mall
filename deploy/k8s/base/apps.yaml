@@ -626,11 +626,6 @@ spec:
           env:
             - name: JAEGER_ENDPOINT
               value: http://jaeger:14268/api/traces
-            - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: mall-secrets
-                  key: JWT_SECRET
           ports:
             - name: http
               containerPort: 8888

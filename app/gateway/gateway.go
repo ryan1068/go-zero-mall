@@ -3,20 +3,16 @@ package main
 import (
 	"flag"
 	"fmt"
-	"net/http"
 	"os"
+	"time"
 
 	"gateway/internal/config"
-	"gateway/internal/middleware"
-	"gateway/internal/types"
-
-	"go-zero-mall/pkg/auth"
+	"gateway/internal/proxy"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/trace"
-	"github.com/zeromicro/go-zero/gateway"
-	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/zeromicro/go-zero/rest"
 )
 
 var configFile = flag.String("f", "etc/gateway.yaml", "config file")
@@ -29,35 +25,22 @@ func main() {
 	if endpoint := os.Getenv("JAEGER_ENDPOINT"); endpoint != "" {
 		c.Telemetry = trace.Config{Endpoint: endpoint, Batcher: "jaeger", Sampler: 1.0}
 	}
-	if err := auth.ValidateSecret(c.Jwt.Secret); err != nil {
+
+	handler, err := proxy.New(proxy.Options{
+		UserAPI:    c.Upstreams.UserAPI,
+		OrderAPI:   c.Upstreams.OrderAPI,
+		ProductAPI: c.Upstreams.ProductAPI,
+		MediaAPI:   c.Upstreams.MediaAPI,
+		Timeout:    time.Duration(c.Timeout) * time.Millisecond,
+		MaxBytes:   c.MaxBytes,
+	})
+	if err != nil {
 		logx.Must(err)
 	}
 
-	gw := gateway.MustNewServer(c.GatewayConf)
-	defer gw.Stop()
-
-	// 注册全局中间件
-	gw.Use(auth.Middleware(c.Jwt.Secret, "/user/login", "/product/"))
-	gw.Use(middleware.NewLoggingMiddleware().Handle)
-
-	// 注册自定义错误处理器
-	httpx.SetErrorHandler(func(err error) (int, interface{}) {
-		switch e := err.(type) {
-		case *types.BizError:
-			code := e.Code
-			if code < http.StatusBadRequest || code > 599 {
-				code = http.StatusBadRequest
-			}
-			return code, e
-		default:
-			logx.Errorf("gateway error: %v", err)
-			return http.StatusInternalServerError, map[string]interface{}{
-				"code": http.StatusInternalServerError,
-				"msg":  "服务器内部错误",
-			}
-		}
-	})
+	server := rest.MustNewServer(c.RestConf, rest.WithNotFoundHandler(handler))
+	defer server.Stop()
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
-	gw.Start()
+	server.Start()
 }

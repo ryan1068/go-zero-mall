@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-USER_API=${USER_API:-http://localhost:8000}
-ORDER_API=${ORDER_API:-http://localhost:8001}
-PRODUCT_API=${PRODUCT_API:-http://localhost:8002}
 FRONTEND=${FRONTEND:-http://localhost:8081}
+USER_API=${USER_API:-$FRONTEND/api/user}
+ORDER_API=${ORDER_API:-$FRONTEND/api/order}
+PRODUCT_API=${PRODUCT_API:-$FRONTEND/api/product}
 MEDIA_API=${MEDIA_API:-$FRONTEND/api/media}
 ADMIN_USER=${ADMIN_USER:-admin}
 ADMIN_PASSWORD=${ADMIN_PASSWORD:-123456}

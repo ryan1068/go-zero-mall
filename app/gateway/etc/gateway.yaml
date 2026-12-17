@@ -2,40 +2,10 @@ Name: demo-gateway
 Host: 0.0.0.0
 Port: 8888
 Mode: pro
-Middlewares:
-  Metrics: true
+Timeout: 60000
+MaxBytes: 12582912
 Upstreams:
-  - Grpc:
-      Target: etcd://etcd:2379/user.rpc
-    Mappings:
-      - Method: get
-        Path: /user/:name
-        RpcPath: user.User/User
-      - Method: post
-        Path: /user/login
-        RpcPath: user.User/Login
-
-  - Grpc:
-      Target: etcd://etcd:2379/order.rpc
-    Mappings:
-      - Method: get
-        Path: /order/:id
-        RpcPath: order.Order/GetOrder
-      - Method: post
-        Path: /order/create
-        RpcPath: order.Order/CreateOrder
-
-  - Grpc:
-      Target: etcd://etcd:2379/product.rpc
-    Mappings:
-      - Method: get
-        Path: /product/categories
-        RpcPath: product.Product/ListCategories
-      - Method: get
-        Path: /product/products
-        RpcPath: product.Product/ListProducts
-      - Method: get
-        Path: /product/:id
-        RpcPath: product.Product/GetProduct
-Jwt:
-  Secret: ${JWT_SECRET}
+  UserAPI: http://user-api:8000
+  OrderAPI: http://order-api:8001
+  ProductAPI: http://product-api:8002
+  MediaAPI: http://media-api:8003
