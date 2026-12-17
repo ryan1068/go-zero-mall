@@ -14,10 +14,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/product-api/internal/config"
-	"go-zero-demo/product-api/internal/handler"
-	"go-zero-demo/product-api/internal/svc"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/product-api/internal/config"
+	"go-zero-mall/product-api/internal/handler"
+	"go-zero-mall/product-api/internal/svc"
 )
 
 var configFile = flag.String("f", "etc/product.yaml", "the config file")

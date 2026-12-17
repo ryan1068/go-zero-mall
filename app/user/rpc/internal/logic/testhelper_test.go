@@ -7,9 +7,9 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
-	"go-zero-demo/user-rpc/internal/config"
-	"go-zero-demo/user-rpc/internal/model"
-	"go-zero-demo/user-rpc/internal/svc"
+	"go-zero-mall/user-rpc/internal/config"
+	"go-zero-mall/user-rpc/internal/model"
+	"go-zero-mall/user-rpc/internal/svc"
 )
 
 const testSecret = "0123456789abcdef0123456789abcdef"

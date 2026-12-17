@@ -27,7 +27,7 @@ const (
 	metadataHeaderUsername = "Grpc-Metadata-Username"
 	metadataHeaderUserRole = "Grpc-Metadata-User-Role"
 	minSecretLength        = 32
-	tokenIssuer            = "go-zero-demo"
+	tokenIssuer            = "go-zero-mall"
 )
 
 // RoleAdmin is the role value reserved for administrators.

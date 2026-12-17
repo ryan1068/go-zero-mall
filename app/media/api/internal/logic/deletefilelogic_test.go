@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go-zero-demo/media-api/internal/storage"
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/pkg/errcode"
+	"go-zero-mall/media-api/internal/storage"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/pkg/errcode"
 )
 
 func TestDeleteFile_InvalidName(t *testing.T) {

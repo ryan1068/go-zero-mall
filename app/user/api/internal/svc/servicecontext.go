@@ -4,9 +4,9 @@ import (
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"
-	"go-zero-demo/user-api/internal/config"
-	"go-zero-demo/user-api/internal/middleware"
-	"go-zero-demo/user-rpc/userclient"
+	"go-zero-mall/user-api/internal/config"
+	"go-zero-mall/user-api/internal/middleware"
+	"go-zero-mall/user-rpc/userclient"
 )
 
 type ServiceContext struct {

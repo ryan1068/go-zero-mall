@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"go-zero-demo/product-api/internal/logic"
-	"go-zero-demo/product-api/internal/svc"
-	"go-zero-demo/product-api/internal/types"
+	"go-zero-mall/product-api/internal/logic"
+	"go-zero-mall/product-api/internal/svc"
+	"go-zero-mall/product-api/internal/types"
 )
 
 func DeleteProductHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

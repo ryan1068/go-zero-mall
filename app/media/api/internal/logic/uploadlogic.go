@@ -11,11 +11,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"go-zero-demo/media-api/internal/config"
-	"go-zero-demo/media-api/internal/storage"
-	"go-zero-demo/media-api/internal/types"
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/pkg/errcode"
+	"go-zero-mall/media-api/internal/config"
+	"go-zero-mall/media-api/internal/storage"
+	"go-zero-mall/media-api/internal/types"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/pkg/errcode"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

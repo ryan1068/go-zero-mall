@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-api/internal/svc"
-	"go-zero-demo/user-api/internal/types"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-api/internal/svc"
+	"go-zero-mall/user-api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

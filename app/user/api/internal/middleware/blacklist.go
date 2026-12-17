@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/core/stores/redis"
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/pkg/auth"
 )
 
 // BlacklistMiddleware rejects tokens that were revoked by logout.

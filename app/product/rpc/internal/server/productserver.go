@@ -7,9 +7,9 @@ package server
 import (
 	"context"
 
-	"go-zero-demo/product-rpc/internal/logic"
-	"go-zero-demo/product-rpc/internal/svc"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-rpc/internal/logic"
+	"go-zero-mall/product-rpc/internal/svc"
+	"go-zero-mall/product-rpc/pb/product"
 )
 
 type ProductServer struct {

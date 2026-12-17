@@ -3,7 +3,7 @@ package logic
 import (
 	"testing"
 
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 func TestToUserInfoMapsRole(t *testing.T) {

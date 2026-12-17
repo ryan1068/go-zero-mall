@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"go-zero-demo/product-api/internal/svc"
-	"go-zero-demo/product-api/internal/types"
+	"go-zero-mall/product-api/internal/svc"
+	"go-zero-mall/product-api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/rest/httpx"

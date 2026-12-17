@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 const (

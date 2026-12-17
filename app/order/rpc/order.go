@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"os"
 
-	"go-zero-demo/order-rpc/internal/config"
-	"go-zero-demo/order-rpc/internal/logic"
-	"go-zero-demo/order-rpc/internal/server"
-	"go-zero-demo/order-rpc/internal/svc"
-	"go-zero-demo/order-rpc/pb/order"
+	"go-zero-mall/order-rpc/internal/config"
+	"go-zero-mall/order-rpc/internal/logic"
+	"go-zero-mall/order-rpc/internal/server"
+	"go-zero-mall/order-rpc/internal/svc"
+	"go-zero-mall/order-rpc/pb/order"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/trace"

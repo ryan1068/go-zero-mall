@@ -1,4 +1,4 @@
-module go-zero-demo/user-api
+module go-zero-mall/user-api
 
 go 1.23.3
 
@@ -90,11 +90,11 @@ require (
 )
 
 require (
-	go-zero-demo/pkg/auth v0.0.0
-	go-zero-demo/user-rpc v0.0.0
+	go-zero-mall/pkg/auth v0.0.0
+	go-zero-mall/user-rpc v0.0.0
 	google.golang.org/grpc v1.74.2
 )
 
-replace go-zero-demo/user-rpc => ../rpc
+replace go-zero-mall/user-rpc => ../rpc
 
-replace go-zero-demo/pkg/auth => ../../../pkg/auth
+replace go-zero-mall/pkg/auth => ../../../pkg/auth

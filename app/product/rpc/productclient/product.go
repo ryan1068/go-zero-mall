@@ -7,7 +7,7 @@ package productclient
 import (
 	"context"
 
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-rpc/pb/product"
 
 	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/grpc"

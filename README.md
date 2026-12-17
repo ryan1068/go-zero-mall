@@ -1,6 +1,13 @@
-# 拾光严选 · go-zero-demo
+# 拾光严选 · go-zero-mall
 
 基于 go-zero 的商城示例：用户、商品、订单、媒体四个领域服务 + 网关 + Vue 3 前端。品牌 Slogan：把好物收进时光里。
+
+## 技术栈
+
+- **后端**：go-zero（REST / gRPC / gateway）、goctl、JWT、MySQL 8 + go-zero sqlx、Redis、etcd
+- **可观测性**：Prometheus + Grafana 监控，Jaeger 链路追踪
+- **部署**：Docker Compose；Kubernetes（k3d / k3s，无状态服务 3 副本 + PDB）
+- **前端**：Vue 3 + TypeScript + Vite + Element Plus + Pinia，nginx 托管与反代
 
 ## 架构
 
@@ -13,9 +20,7 @@
             ┌────────▼──────▼────────┐
             │        frontend        │  Vue3 + Element Plus（nginx）
             └───────────┬────────────┘
-                        │
-        /api/user  /api/order  /api/product  /api/media
-                        │
+                        │/api/*
   ┌──────────┬──────────┼──────────┬──────────┐
   ▼          ▼          ▼          ▼
 ┌──────────┐┌──────────┐┌──────────┐┌──────────┐

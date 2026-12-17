@@ -7,7 +7,7 @@ package orderclient
 import (
 	"context"
 
-	"go-zero-demo/order-rpc/pb/order"
+	"go-zero-mall/order-rpc/pb/order"
 
 	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/grpc"

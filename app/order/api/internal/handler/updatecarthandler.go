@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"go-zero-demo/order-api/internal/logic"
-	"go-zero-demo/order-api/internal/svc"
-	"go-zero-demo/order-api/internal/types"
+	"go-zero-mall/order-api/internal/logic"
+	"go-zero-mall/order-api/internal/svc"
+	"go-zero-mall/order-api/internal/types"
 )
 
 func UpdateCartHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

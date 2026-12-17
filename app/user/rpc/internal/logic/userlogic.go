@@ -5,9 +5,9 @@ import (
 	"errors"
 	"strings"
 
-	"go-zero-demo/pkg/errcode"
-	"go-zero-demo/user-rpc/internal/svc"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/pkg/errcode"
+	"go-zero-mall/user-rpc/internal/svc"
+	"go-zero-mall/user-rpc/pb/user"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"

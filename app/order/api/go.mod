@@ -1,4 +1,4 @@
-module go-zero-demo/order-api
+module go-zero-mall/order-api
 
 go 1.23.3
 
@@ -89,15 +89,15 @@ require (
 	sigs.k8s.io/yaml v1.3.0 // indirect
 )
 
-require go-zero-demo/order-rpc v0.0.0
+require go-zero-mall/order-rpc v0.0.0
 
-replace go-zero-demo/order-rpc => ../rpc
+replace go-zero-mall/order-rpc => ../rpc
 
 require (
-	go-zero-demo/pkg/auth v0.0.0
+	go-zero-mall/pkg/auth v0.0.0
 	google.golang.org/grpc v1.74.2
 )
 
-replace go-zero-demo/user-rpc => ../../user/rpc
+replace go-zero-mall/user-rpc => ../../user/rpc
 
-replace go-zero-demo/pkg/auth => ../../../pkg/auth
+replace go-zero-mall/pkg/auth => ../../../pkg/auth

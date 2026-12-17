@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/pkg/auth"
 )
 
 // AdminOnlyMiddleware allows super admins and operators.

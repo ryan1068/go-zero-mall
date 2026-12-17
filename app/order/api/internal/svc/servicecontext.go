@@ -3,9 +3,9 @@ package svc
 import (
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"
-	"go-zero-demo/order-api/internal/config"
-	"go-zero-demo/order-api/internal/middleware"
-	"go-zero-demo/order-rpc/orderclient"
+	"go-zero-mall/order-api/internal/config"
+	"go-zero-mall/order-api/internal/middleware"
+	"go-zero-mall/order-rpc/orderclient"
 )
 
 type ServiceContext struct {

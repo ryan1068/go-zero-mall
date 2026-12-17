@@ -3,7 +3,7 @@ package logic
 import (
 	"context"
 
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/pkg/auth"
 )
 
 func injectAdmin(ctx context.Context) (context.Context, int64) {

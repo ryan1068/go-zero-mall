@@ -12,10 +12,10 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/httpx"
 
-	"go-zero-demo/media-api/internal/config"
-	"go-zero-demo/media-api/internal/handler"
-	"go-zero-demo/media-api/internal/svc"
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/media-api/internal/config"
+	"go-zero-mall/media-api/internal/handler"
+	"go-zero-mall/media-api/internal/svc"
+	"go-zero-mall/pkg/auth"
 )
 
 var configFile = flag.String("f", "etc/media-api.yaml", "the config file")

@@ -3,9 +3,9 @@ package logic
 import (
 	"context"
 
-	"go-zero-demo/order-api/internal/svc"
-	"go-zero-demo/order-api/internal/types"
-	"go-zero-demo/order-rpc/pb/order"
+	"go-zero-mall/order-api/internal/svc"
+	"go-zero-mall/order-api/internal/types"
+	"go-zero-mall/order-rpc/pb/order"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

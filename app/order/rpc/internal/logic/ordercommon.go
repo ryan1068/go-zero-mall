@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"go-zero-demo/order-rpc/internal/model"
-	"go-zero-demo/order-rpc/internal/svc"
-	"go-zero-demo/order-rpc/pb/order"
+	"go-zero-mall/order-rpc/internal/model"
+	"go-zero-mall/order-rpc/internal/svc"
+	"go-zero-mall/order-rpc/pb/order"
 
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 )

@@ -93,7 +93,7 @@ user-api 只透传 token；gateway 的 `/user/login` 映射到 user-rpc 后也�
 
 ### 5.1 新增 `pkg/auth`
 
-独立 Go module：`go-zero-demo/pkg/auth`，各服务通过 `replace` 引用，方式与 `pkg/errcode` 一致。
+独立 Go module：`go-zero-mall/pkg/auth`，各服务通过 `replace` 引用，方式与 `pkg/errcode` 一致。
 
 对外接口：
 

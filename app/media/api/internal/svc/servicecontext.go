@@ -1,8 +1,8 @@
 package svc
 
 import (
-	"go-zero-demo/media-api/internal/config"
-	"go-zero-demo/media-api/internal/storage"
+	"go-zero-mall/media-api/internal/config"
+	"go-zero-mall/media-api/internal/storage"
 )
 
 type ServiceContext struct {

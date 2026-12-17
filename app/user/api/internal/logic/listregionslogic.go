@@ -3,8 +3,8 @@ package logic
 import (
 	"context"
 
-	"go-zero-demo/user-api/internal/svc"
-	"go-zero-demo/user-api/internal/types"
+	"go-zero-mall/user-api/internal/svc"
+	"go-zero-mall/user-api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

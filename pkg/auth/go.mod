@@ -1,4 +1,4 @@
-module go-zero-demo/pkg/auth
+module go-zero-mall/pkg/auth
 
 go 1.23.3
 

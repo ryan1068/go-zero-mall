@@ -3,8 +3,8 @@ package logic
 import (
 	"context"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/product-rpc/internal/svc"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/product-rpc/internal/svc"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

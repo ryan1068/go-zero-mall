@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"os"
 
-	"go-zero-demo/order-api/internal/config"
-	"go-zero-demo/order-api/internal/handler"
-	"go-zero-demo/order-api/internal/svc"
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/order-api/internal/config"
+	"go-zero-mall/order-api/internal/handler"
+	"go-zero-mall/order-api/internal/svc"
+	"go-zero-mall/pkg/auth"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"

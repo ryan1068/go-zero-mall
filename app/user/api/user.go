@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"os"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-api/internal/config"
-	"go-zero-demo/user-api/internal/handler"
-	"go-zero-demo/user-api/internal/middleware"
-	"go-zero-demo/user-api/internal/svc"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-api/internal/config"
+	"go-zero-mall/user-api/internal/handler"
+	"go-zero-mall/user-api/internal/middleware"
+	"go-zero-mall/user-api/internal/svc"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"

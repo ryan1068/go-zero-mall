@@ -1,9 +1,9 @@
 package svc
 
 import (
-	"go-zero-demo/product-api/internal/config"
-	"go-zero-demo/product-api/internal/middleware"
-	"go-zero-demo/product-rpc/productclient"
+	"go-zero-mall/product-api/internal/config"
+	"go-zero-mall/product-api/internal/middleware"
+	"go-zero-mall/product-rpc/productclient"
 
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"

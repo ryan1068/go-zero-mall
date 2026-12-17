@@ -5,8 +5,8 @@ import (
 
 	mysqlDriver "github.com/go-sql-driver/mysql"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
-	"go-zero-demo/user-rpc/internal/config"
-	"go-zero-demo/user-rpc/internal/model"
+	"go-zero-mall/user-rpc/internal/config"
+	"go-zero-mall/user-rpc/internal/model"
 )
 
 type ServiceContext struct {

@@ -1,8 +1,8 @@
 package logic
 
 import (
-	"go-zero-demo/product-api/internal/types"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-api/internal/types"
+	"go-zero-mall/product-rpc/pb/product"
 )
 
 func toCategoryInfo(info *product.CategoryInfo) types.CategoryInfo {

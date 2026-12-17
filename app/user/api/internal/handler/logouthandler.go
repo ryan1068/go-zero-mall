@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-api/internal/logic"
-	"go-zero-demo/user-api/internal/svc"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-api/internal/logic"
+	"go-zero-mall/user-api/internal/svc"
 )
 
 func LogoutHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

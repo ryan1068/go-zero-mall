@@ -6,7 +6,7 @@ package handler
 import (
 	"net/http"
 
-	"go-zero-demo/order-api/internal/svc"
+	"go-zero-mall/order-api/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
 )

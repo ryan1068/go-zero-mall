@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"os"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-rpc/internal/config"
-	"go-zero-demo/user-rpc/internal/server"
-	"go-zero-demo/user-rpc/internal/svc"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-rpc/internal/config"
+	"go-zero-mall/user-rpc/internal/server"
+	"go-zero-mall/user-rpc/internal/svc"
+	"go-zero-mall/user-rpc/pb/user"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"

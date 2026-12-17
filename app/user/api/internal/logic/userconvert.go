@@ -1,8 +1,8 @@
 package logic
 
 import (
-	"go-zero-demo/user-api/internal/types"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-api/internal/types"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 func toUserInfo(info *user.UserInfo) types.UserInfo {

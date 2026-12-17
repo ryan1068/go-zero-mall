@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	"go-zero-demo/user-api/internal/svc"
-	"go-zero-demo/user-api/internal/types"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-api/internal/svc"
+	"go-zero-mall/user-api/internal/types"
+	"go-zero-mall/user-rpc/pb/user"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

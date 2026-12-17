@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"go-zero-demo/product-api/internal/svc"
-	"go-zero-demo/product-api/internal/types"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-api/internal/svc"
+	"go-zero-mall/product-api/internal/types"
+	"go-zero-mall/product-rpc/pb/product"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

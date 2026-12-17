@@ -3,7 +3,7 @@ package middleware
 import (
 	"net/http"
 
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/pkg/auth"
 )
 
 // SuperAdminOnlyMiddleware allows only super admins.

@@ -1,11 +1,11 @@
-module go-zero-demo/media-api
+module go-zero-mall/media-api
 
 go 1.23.3
 
 require (
 	github.com/zeromicro/go-zero v1.8.5
-	go-zero-demo/pkg/auth v0.0.0
-	go-zero-demo/pkg/errcode v0.0.0-00010101000000-000000000000
+	go-zero-mall/pkg/auth v0.0.0
+	go-zero-mall/pkg/errcode v0.0.0-00010101000000-000000000000
 )
 
 require (
@@ -53,6 +53,6 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
 
-replace go-zero-demo/pkg/auth => ../../../pkg/auth
+replace go-zero-mall/pkg/auth => ../../../pkg/auth
 
-replace go-zero-demo/pkg/errcode => ../../../pkg/errcode
+replace go-zero-mall/pkg/errcode => ../../../pkg/errcode

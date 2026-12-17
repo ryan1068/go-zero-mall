@@ -3,9 +3,9 @@ package logic
 import (
 	"context"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-api/internal/types"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-api/internal/types"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 func injectUser(ctx context.Context) (context.Context, bool) {

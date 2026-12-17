@@ -7,9 +7,9 @@ package server
 import (
 	"context"
 
-	"go-zero-demo/user-rpc/internal/logic"
-	"go-zero-demo/user-rpc/internal/svc"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-rpc/internal/logic"
+	"go-zero-mall/user-rpc/internal/svc"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 type UserServer struct {

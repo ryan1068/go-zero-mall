@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"go-zero-demo/order-rpc/internal/model"
-	"go-zero-demo/order-rpc/internal/svc"
+	"go-zero-mall/order-rpc/internal/model"
+	"go-zero-mall/order-rpc/internal/svc"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"

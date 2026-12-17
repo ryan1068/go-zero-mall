@@ -5,10 +5,10 @@ import (
 	"errors"
 	"strings"
 
-	"go-zero-demo/pkg/errcode"
-	"go-zero-demo/product-rpc/internal/model"
-	"go-zero-demo/product-rpc/internal/svc"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/pkg/errcode"
+	"go-zero-mall/product-rpc/internal/model"
+	"go-zero-mall/product-rpc/internal/svc"
+	"go-zero-mall/product-rpc/pb/product"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"

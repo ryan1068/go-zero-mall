@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"go-zero-demo/user-api/internal/logic"
-	"go-zero-demo/user-api/internal/svc"
-	"go-zero-demo/user-api/internal/types"
+	"go-zero-mall/user-api/internal/logic"
+	"go-zero-mall/user-api/internal/svc"
+	"go-zero-mall/user-api/internal/types"
 )
 
 func ListUsersHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

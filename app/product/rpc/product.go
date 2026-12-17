@@ -11,10 +11,10 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	"go-zero-demo/product-rpc/internal/config"
-	"go-zero-demo/product-rpc/internal/server"
-	"go-zero-demo/product-rpc/internal/svc"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-rpc/internal/config"
+	"go-zero-mall/product-rpc/internal/server"
+	"go-zero-mall/product-rpc/internal/svc"
+	"go-zero-mall/product-rpc/pb/product"
 )
 
 var configFile = flag.String("f", "etc/product.yaml", "the config file")

@@ -1,8 +1,8 @@
 package logic
 
 import (
-	"go-zero-demo/user-rpc/internal/model"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/user-rpc/internal/model"
+	"go-zero-mall/user-rpc/pb/user"
 )
 
 func toUserInfo(m *model.User) *user.UserInfo {

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"go-zero-demo/pkg/auth"
-	"go-zero-demo/user-rpc/internal/svc"
-	"go-zero-demo/user-rpc/pb/user"
+	"go-zero-mall/pkg/auth"
+	"go-zero-mall/user-rpc/internal/svc"
+	"go-zero-mall/user-rpc/pb/user"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"golang.org/x/crypto/bcrypt"

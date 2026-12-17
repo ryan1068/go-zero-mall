@@ -10,7 +10,7 @@ import (
 	"gateway/internal/middleware"
 	"gateway/internal/types"
 
-	"go-zero-demo/pkg/auth"
+	"go-zero-mall/pkg/auth"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"

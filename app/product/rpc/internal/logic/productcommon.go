@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"unicode/utf8"
 
-	"go-zero-demo/product-rpc/internal/model"
-	"go-zero-demo/product-rpc/pb/product"
+	"go-zero-mall/product-rpc/internal/model"
+	"go-zero-mall/product-rpc/pb/product"
 )
 
 const (

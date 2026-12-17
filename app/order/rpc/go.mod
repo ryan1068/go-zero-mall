@@ -1,10 +1,10 @@
-module go-zero-demo/order-rpc
+module go-zero-mall/order-rpc
 
 go 1.23.3
 
 require (
 	github.com/zeromicro/go-zero v1.8.5
-	go-zero-demo/pkg/errcode v0.0.0
+	go-zero-mall/pkg/errcode v0.0.0
 	google.golang.org/grpc v1.74.2
 	google.golang.org/protobuf v1.36.6
 )
@@ -96,9 +96,9 @@ require (
 
 require (
 	github.com/go-sql-driver/mysql v1.9.0
-	go-zero-demo/pkg/auth v0.0.0
+	go-zero-mall/pkg/auth v0.0.0
 )
 
-replace go-zero-demo/pkg/errcode => ../../../pkg/errcode
+replace go-zero-mall/pkg/errcode => ../../../pkg/errcode
 
-replace go-zero-demo/pkg/auth => ../../../pkg/auth
+replace go-zero-mall/pkg/auth => ../../../pkg/auth
