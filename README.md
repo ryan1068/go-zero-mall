@@ -5,26 +5,36 @@
 ## 架构
 
 ```text
-                              浏览器
-                  :8080 管理后台        :8081 商城
-                            │
-                  ┌─────────▼──────────┐
-                  │      frontend      │  Vue3 + Element Plus（nginx）
-                  └─────────┬──────────┘
-                            │ /api/user /api/order /api/product /api/media
-      ┌─────────────┬───────┴───────┬────────────────┐
-      ▼             ▼               ▼                ▼
-  user-api      order-api      product-api       media-api
-   :8000         :8001           :8002            :8003
-      │             │               │                │
-      ▼             ▼               ▼                ▼
-  user-rpc      order-rpc      product-rpc     uploads（磁盘 / PVC）
-   :9000         :9001           :9002
-      │             │               │
-      ▼             ▼               ▼
-  usercenter      order         product
+                 ┌──────────────┐
+                 │    浏览器     │
+                 └───┬──────┬───┘
+           :8080 管理后台  :8081 商城
+                     │      │
+            ┌────────▼──────▼────────┐
+            │        frontend        │  Vue3 + Element Plus（nginx）
+            └───────────┬────────────┘
+                        │
+        /api/user  /api/order  /api/product  /api/media
+                        │
+  ┌──────────┬──────────┼──────────┬──────────┐
+  ▼          ▼          ▼          ▼
+┌──────────┐┌──────────┐┌──────────┐┌──────────┐
+│ user-api ││order-api ││prod-api  ││media-api │
+│  :8000   ││  :8001   ││  :8002   ││  :8003   │
+└────┬─────┘└────┬─────┘└────┬─────┘└────┬─────┘
+     ▼           ▼           ▼           ▼
+┌──────────┐┌──────────┐┌──────────┐┌──────────┐
+│ user-rpc ││order-rpc ││prod-rpc  ││ uploads  │
+│  :9000   ││  :9001   ││  :9002   ││磁盘 / PVC│
+└────┬─────┘└────┬─────┘└────┬─────┘└──────────┘
+     ▼           ▼           ▼
+  user DB     order DB    product DB
+  (MySQL)     (MySQL)     (MySQL)
 
-  网关 gateway :8888 ──(etcd 服务发现)──► user-rpc / order-rpc / product-rpc
+gateway :8888 ──etcd 服务发现──► user-rpc / order-rpc / product-rpc
+               （仅映射 user / order / product 的部分接口）
+
+基础设施：etcd :2379（服务发现）· redis :6379（缓存 / 登录限流）· mysql :33069
 ```
 
 - 所有 RPC 注册到 etcd；前端 API 请求经 nginx 直达各 API，不经过 gateway。
@@ -41,7 +51,7 @@
 | product-api / product-rpc | 8002 / 9002 | 分类、商品、SKU |
 | media-api | 8003 | 上传、读取、删除 |
 | frontend | 8080 / 8081 | 8080 管理后台，8081 商城 |
-| mysql / etcd | 33069 / 2379 | 数据库 / 注册发现 |
+| mysql / redis / etcd | 33069 / 6379 / 2379 | 数据库 / 缓存 / 注册发现 |
 
 ## Kubernetes（k3d）
 
