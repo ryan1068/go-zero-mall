@@ -2,6 +2,35 @@
 
 基于 go-zero 的商城示例：用户、商品、订单、媒体四个领域服务 + 网关 + Vue 3 前端。品牌 Slogan：把好物收进时光里。
 
+## 架构
+
+```text
+                              浏览器
+                  :8080 管理后台        :8081 商城
+                            │
+                  ┌─────────▼──────────┐
+                  │      frontend      │  Vue3 + Element Plus（nginx）
+                  └─────────┬──────────┘
+                            │ /api/user /api/order /api/product /api/media
+      ┌─────────────┬───────┴───────┬────────────────┐
+      ▼             ▼               ▼                ▼
+  user-api      order-api      product-api       media-api
+   :8000         :8001           :8002            :8003
+      │             │               │                │
+      ▼             ▼               ▼                ▼
+  user-rpc      order-rpc      product-rpc     uploads（磁盘 / PVC）
+   :9000         :9001           :9002
+      │             │               │
+      ▼             ▼               ▼
+  usercenter      order         product
+
+  网关 gateway :8888 ──(etcd 服务发现)──► user-rpc / order-rpc / product-rpc
+```
+
+- 所有 RPC 注册到 etcd；前端 API 请求经 nginx 直达各 API，不经过 gateway。
+- gateway 把 HTTP 直接映射到 RPC（含 `/user/login`），供独立调用方使用。
+- order-rpc 下单时跨库读取用户地址快照、读取并扣减商品库存（与订单写入同一事务），属于已知架构债。
+
 ## 服务
 
 | 服务 | 端口 | 说明 |
@@ -13,26 +42,6 @@
 | media-api | 8003 | 上传、读取、删除 |
 | frontend | 8080 / 8081 | 8080 管理后台，8081 商城 |
 | mysql / etcd | 33069 / 2379 | 数据库 / 注册发现 |
-
-## 快速开始
-
-```bash
-cp .env.example .env                 # 设置 JWT_SECRET、MYSQL_ROOT_PASSWORD、REDIS_PASSWORD
-docker compose up -d --build
-```
-
-访问：商城 <http://localhost:8081/mall>，后台 <http://localhost:8080/dashboard>，网关 <http://localhost:8888>。管理员账号 `admin / 123456`。
-
-全新 MySQL 数据卷会自动执行 `init_*.sql`；已有数据卷需手动执行迁移：
-
-```bash
-export MYSQL_ROOT_PASSWORD="$(grep '^MYSQL_ROOT_PASSWORD=' .env | cut -d= -f2-)"
-for f in deploy/sql/migrations/*.sql; do
-  docker exec -i mysql mysql -uroot --default-character-set=utf8mb4 -p"$MYSQL_ROOT_PASSWORD" < "$f"
-done
-```
-
-国内网络：基础镜像可从 `docker.1panel.live` / `docker.m.daocloud.io` 拉取后打回官方标签；Go、npm 构建已配置国内源。
 
 ## Kubernetes（k3d）
 
@@ -54,16 +63,6 @@ make compose-on   # 切回 Compose
 - 无状态服务 3 副本 + PDB；media-api 单副本（本机磁盘 RWO 卷）；MySQL/Redis/etcd 单副本。
 - 对外只暴露前端与网关，API 为 ClusterIP；需要直连时用 `kubectl -n mall port-forward`。
 - 决策记录见 `docs/adr/`。
-
-## 数据库
-
-| 数据库 | 表 |
-|---|---|
-| `looklook_usercenter` | `user`、`user_address`、`admin_audit_log` |
-| `looklook_product` | `category`、`product`、`product_sku` |
-| `looklook_order` | `cart_item`、`orders`、`order_item`、`payment_record`、`order_log`、`after_sale`、`refund_record` |
-
-字符集统一 `utf8mb4`、排序规则 `utf8mb4_unicode_ci`。数据层统一使用 goctl 生成的 `internal/model` + go-zero `sqlx`，自定义查询写 `*_custom.go`；不启用 model cache。重新生成：`make gen-model`。
 
 ## 开发
 
