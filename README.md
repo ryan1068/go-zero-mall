@@ -2,13 +2,6 @@
 
 基于 go-zero 的商城示例：用户、商品、订单、媒体四个领域服务 + 网关 + Vue 3 前端。品牌 Slogan：把好物收进时光里。
 
-## 技术栈
-
-- **后端**：go-zero（REST / gRPC / gateway）、goctl、JWT、MySQL 8 + go-zero sqlx、Redis、etcd
-- **可观测性**：Prometheus + Grafana 监控，Jaeger 链路追踪
-- **部署**：Docker Compose；Kubernetes（k3d / k3s，无状态服务 3 副本 + PDB）
-- **前端**：Vue 3 + TypeScript + Vite + Element Plus + Pinia，nginx 托管与反代
-
 ## 架构
 
 ```text
@@ -30,22 +23,24 @@
    │ user-api ││order-api ││prod-api  ││media-api │
    │  :8000   ││  :8001   ││  :8002   ││  :8003   │
    └────┬─────┘└────┬─────┘└────┬─────┘└────┬─────┘
-        ▼          ▼          ▼          ▼
+        ▼           ▼           ▼           ▼
    ┌──────────┐┌──────────┐┌──────────┐┌──────────┐
    │ user-rpc ││order-rpc ││prod-rpc  ││ uploads  │
    │  :9000   ││  :9001   ││  :9002   ││磁盘 / PVC│
    └────┬─────┘└────┬─────┘└────┬─────┘└──────────┘
-        ▼          ▼          ▼
+        ▼           ▼           ▼
      user DB     order DB    product DB
      (MySQL)     (MySQL)     (MySQL)
 
 基础设施：etcd :2379（RPC 服务发现）· redis :6379（缓存 / 登录限流）· mysql :33069
 ```
 
-- 前端 `/api/*` 请求经 nginx 统一转发到 gateway，由 gateway 按前缀转发到各 API；API 不再由 nginx 直连。
-- gateway 兼容旧路径（`/user/*`、`/order/*`、`/product/*`）转发到对应 API；JWT 校验和登录限流仍由各 API 中间件执行。
-- 所有 RPC 注册到 etcd。
-- order-rpc 下单时跨库读取用户地址快照、读取并扣减商品库存（与订单写入同一事务），属于已知架构债。
+## 技术栈
+
+- **后端**：go-zero（REST / gRPC / gateway）、goctl、JWT、MySQL 8 + go-zero sqlx、Redis、etcd
+- **可观测性**：Prometheus + Grafana 监控，Jaeger 链路追踪
+- **部署**：Docker Compose；Kubernetes（k3d / k3s，无状态服务 3 副本 + PDB）
+- **前端**：Vue 3 + TypeScript + Vite + Element Plus + Pinia，nginx 托管与反代
 
 ## 服务
 
