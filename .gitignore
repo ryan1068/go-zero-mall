@@ -31,3 +31,6 @@ Thumbs.db
 # 数据库备份
 backups/
 .gen-check.*
+
+# 上游 vendored 的 MySQL MCP 参考副本（本地保留，不入库）
+deploy/mcp-server-mysql/

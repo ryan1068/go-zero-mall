@@ -53,7 +53,6 @@ deploy/       → 部署脚本 + 数据库模型
 - `app/frontend/CLAUDE.md` — Vue3：组件、状态、请求、路由与样式
 - `deploy/script/mysql/CLAUDE.md` — 数据库设计、索引、模型生成、迁移规范（**改 schema 前必读**）
 - `docs/CLAUDE.md` — 文档位置、API 文档、注释规范
-- `deploy/mcp-server-mysql/` — 上游 vendored 副本，不适用本项目规范；构建与用法见其 `README.md`
 
 ## 技术规范
 
