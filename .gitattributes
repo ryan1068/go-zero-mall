@@ -1,2 +1,3 @@
-# 上游 vendored 的 Smithery 打包产物，不计入 GitHub 语言统计
+# 上游 vendored 副本（含 Smithery 打包产物），不计入 GitHub 语言统计
+deploy/mcp-server-mysql/** linguist-vendored=true
 deploy/mcp-server-mysql/.smithery/index.cjs linguist-generated=true
